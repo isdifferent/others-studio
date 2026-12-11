@@ -278,13 +278,18 @@ button.win:focus-visible .ring{outline:4px solid #fff;outline-offset:6px}
 /* overlay player */
 .ov{position:fixed;inset:0;z-index:50;background:#000;display:none}
 .ov.open{display:block}
-.ov .x{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font:700 22px/1 Geist;cursor:pointer}
+.ov .x{position:absolute;top:max(14px,calc(env(safe-area-inset-top) + 6px));right:max(14px,env(safe-area-inset-right));z-index:5;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#000;font:700 22px/1 Geist;cursor:pointer}
 .ov .wide{position:absolute;inset:0;display:grid;place-items:center;padding:64px max(3vw,12px)}
 .ov .frame{width:min(100%,calc((100vh - 160px)*16/9));aspect-ratio:16/9;background:#111;border-radius:16px;overflow:hidden}
 .ov iframe{width:100%;height:100%;border:0;display:block}
 .ov .meta2{width:min(100%,calc((100vh - 160px)*16/9));display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;font-weight:700;font-size:clamp(18px,2vw,24px)}
 .ov .meta2 a{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
-.feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.fnav{position:absolute;right:max(12px,env(safe-area-inset-right));top:50%;translate:0 -50%;z-index:3;display:flex;flex-direction:column;gap:10px}
+.fnav button{width:46px;height:46px;border-radius:50%;border:0;font:700 20px/1 Geist;cursor:pointer;background:var(--glass);color:#fff;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:var(--glass-b);transition:background .25s,opacity .25s}
+.fnav button:hover{background:var(--glass-h)}
+.fnav button:disabled{visibility:hidden}
+.fcount{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(22px,calc(env(safe-area-inset-top) + 8px));z-index:3;font-weight:700;font-size:15px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .feed::-webkit-scrollbar{display:none}
 .slide{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;position:relative}
 .slide .vbox{height:min(100%,calc(100vw*16/9));aspect-ratio:9/16;max-width:100vw;position:relative;background:#111;overflow:hidden}
@@ -527,7 +532,7 @@ function splitQuotes(){for(const q of document.querySelectorAll('[data-q]')){con
 // player overlay
 const ov=$('#ov'),body=$('#ovbody');let lastFocus=null,feedObs=null;
 function openOv(html){lastFocus=document.activeElement;body.innerHTML=html;ov.classList.add('open');document.documentElement.style.overflow='hidden';$('#ovx').focus()}
-function closeOv(){ov.classList.remove('open');body.innerHTML='';document.documentElement.style.overflow='';feedObs&&feedObs.disconnect();lastFocus&&lastFocus.focus()}
+function closeOv(){const f=$('#feed');if(f){removeEventListener('keydown',f._key);removeEventListener('resize',f._rs)}ov.classList.remove('open');body.innerHTML='';document.documentElement.style.overflow='';feedObs&&feedObs.disconnect();lastFocus&&lastFocus.focus()}
 $('#ovx').addEventListener('click',closeOv);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeOv()});
 function playEp(id,t){openOv(`<div class="wide"><div><div class="frame"><iframe src="${embed(id)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(t)}"></iframe></div><div class="meta2"><span>${esc(t)}</span><a href="${yt(id)}">YouTube에서 보기</a></div></div></div>`)}
@@ -584,18 +589,35 @@ function deck(){
 function playFeed(series,start){
  const list=seriesShorts(series);const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
  openOv(`<div class="feed" id="feed" style="--c:var(--${series})">${list.map((s,i)=>`<div class="slide" data-i="${i}" data-id="${esc(s.id)}"><div class="vbox"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt=""></div><div class="lab">${esc(s.title)}<small>${esc((G[s.guest]||{}).en||'')}</small><a href="${yt(s.id,1)}">YouTube에서 보기</a></div></div>`).join('')}</div><div class="hint" id="hint">위로 넘겨 다음 영상</div>`);
- const feed=$('#feed');feed.children[start].scrollIntoView({behavior:'instant'});
+ const feed=$('#feed');let cur=start,lock=0,lastW=0,ty=null;
+ body.insertAdjacentHTML('beforeend',`<div class="fcount" id="fcount"></div><div class="fnav"><button id="fprev" aria-label="이전 영상">↑</button><button id="fnext" aria-label="다음 영상">↓</button></div>`);
+ const ui=()=>{$('#fcount').textContent=`${cur+1} / ${list.length}`;$('#fprev').disabled=cur<=0;$('#fnext').disabled=cur>=list.length-1};
+ const go=(i,inst)=>{i=Math.max(0,Math.min(list.length-1,i));cur=i;feed.scrollTo({top:i*feed.clientHeight,behavior:inst?'instant':'smooth'});ui()};
+ const step=d=>{const t=Date.now();if(t<lock)return;lock=t+450;go(cur+d)};
+ $('#fprev').onclick=()=>step(-1);$('#fnext').onclick=()=>step(1);
+ let st=0;feed.addEventListener('scroll',()=>{const h=feed.clientHeight,y=feed.scrollTop;
+  if(y>(cur+1)*h+2)feed.scrollTop=(cur+1)*h;else if(y<(cur-1)*h-2)feed.scrollTop=(cur-1)*h;
+  clearTimeout(st);st=setTimeout(()=>{const n=Math.round(feed.scrollTop/h);if(n!==cur){cur=n;ui()}},140)},{passive:true});
+ feed._key=e=>{if(e.key==='ArrowDown'){e.preventDefault();step(1)}if(e.key==='ArrowUp'){e.preventDefault();step(-1)}};
+ addEventListener('keydown',feed._key);feed._rs=()=>go(cur,1);addEventListener('resize',feed._rs);
+ go(start,1);
  setTimeout(()=>$('#hint')?.classList.add('gone'),10);
  feedObs=new IntersectionObserver(es=>{for(const e of es){const box=e.target.querySelector('.vbox');const old=box.querySelector('iframe');
   if(e.isIntersecting){if(!old)box.insertAdjacentHTML('beforeend',`<iframe src="${embed(e.target.dataset.id)}&loop=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="short"></iframe>`)}else if(old)old.remove()}},{root:feed,threshold:.6});
  [...feed.children].forEach(c=>feedObs.observe(c));
 }
+// open group: card nearest the screen center rises while scrolling sideways
+let pickT=0;
+document.querySelectorAll('.rail').forEach(r=>{let q=0;r.addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;if(Date.now()-pickT<700)return;
+ const rb=r.getBoundingClientRect(),mid=rb.left+rb.width/2;
+ r.querySelectorAll('.grp.is-open').forEach(g=>{let best=null,bd=1e9;g.querySelectorAll('.sh').forEach(c=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);if(d<bd){bd=d;best=c}});
+  if(best&&!best.classList.contains('front')){g.querySelectorAll('.sh.front').forEach(x=>x.classList.remove('front'));best.classList.add('front')}})})},{passive:true})});
 document.addEventListener('click',e=>{
  const ep=e.target.closest('[data-ep]');if(ep){e.preventDefault();playEp(ep.dataset.ep,ep.dataset.t);return}
  const fb=e.target.closest('.fold');if(fb){e.preventDefault();const g=fb.closest('.grp');g.classList.remove('is-open');g.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});return}
  const gp=e.target.closest('.grp');if(!gp)document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));
- if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');gp.querySelectorAll('.sh').forEach((x,j)=>x.classList.toggle('front',j===0));return}
- if(gp&&gp.classList.contains('is-open')){const c=e.target.closest('.sh');if(c&&!c.classList.contains('front')){e.preventDefault();gp.querySelectorAll('.sh.front').forEach(x=>x.classList.remove('front'));c.classList.add('front');return}}
+ if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');pickT=Date.now();gp.querySelectorAll('.sh').forEach((x,j)=>x.classList.toggle('front',j===0));return}
+ if(gp&&gp.classList.contains('is-open')){const c=e.target.closest('.sh');if(c&&!c.classList.contains('front')){e.preventDefault();pickT=Date.now();gp.querySelectorAll('.sh.front').forEach(x=>x.classList.remove('front'));c.classList.add('front');return}}
  const sh=e.target.closest('[data-feed]');if(sh){e.preventDefault();playFeed(sh.dataset.feed,+sh.dataset.i)}
 });
 
