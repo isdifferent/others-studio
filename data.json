@@ -13,7 +13,8 @@
     "BewhY",
     "비와이"
    ],
-   "photo": "img/m/m_bewhy.jpg"
+   "photo": "img/m/m_bewhy.jpg",
+   "photoPos": "28%"
   },
   {
    "key": "wonologue",
@@ -31,7 +32,8 @@
     "원의 독백",
     "유규선"
    ],
-   "photo": "img/m/q_won.jpg"
+   "photo": "img/m/q_won.jpg",
+   "photoPos": "33%"
   },
   {
    "key": "kwontwins",
@@ -45,7 +47,8 @@
     "KWON TWINS",
     "권트윈스"
    ],
-   "photo": "img/m/q_kwon.jpg"
+   "photo": "img/m/q_kwon.jpg",
+   "photoPos": "58%"
   },
   {
    "key": "kino",
@@ -60,7 +63,8 @@
     "KINO",
     "키노"
    ],
-   "photo": "img/m/q_kino.jpg"
+   "photo": "img/m/q_kino.jpg",
+   "photoPos": "55%"
   },
   {
    "key": "yoohyunjoon",
@@ -75,7 +79,8 @@
     "유현준",
     "Hyunjoon"
    ],
-   "photo": "img/m/m_yoo.jpg"
+   "photo": "img/m/m_yoo.jpg",
+   "photoPos": "55%"
   },
   {
    "key": "bignaughty",
@@ -90,7 +95,8 @@
     "BIG Naughty",
     "빅나티"
    ],
-   "photo": "img/m/q_big.jpg"
+   "photo": "img/m/q_big.jpg",
+   "photoPos": "55%"
   },
   {
    "key": "ion",
@@ -105,7 +111,8 @@
     "IÖN",
     "아이온"
    ],
-   "photo": "img/m/q_ion.jpg"
+   "photo": "img/m/q_ion.jpg",
+   "photoPos": "45%"
   },
   {
    "key": "nafla",
