@@ -531,13 +531,20 @@ function deck(){
  const spk=[...sp.children],lab=disc.querySelector('.label');let R=0,cur=-1;
  const idx=r=>((Math.round(-r/step)%m)+m)%m;
  
- // sound: vinyl scratch follows spin speed, tick on each title
- let ac=null,sg=null,sf=null;
+ // sound: DJ scratch. A short vocal "ahh" stab, played forward or backward at the speed the disc is pushed
+ let ac=null,gF=null,gR=null,sF=null,sR=null;
  const audio=()=>{if(ac){ac.resume();return}try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
-  const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),ch=buf.getChannelData(0);let l=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;l=(l+.04*w)/1.04;ch[i]=l*3.2+(Math.random()<.0008?(Math.random()*2-1):0)}
-  const src=ac.createBufferSource();src.buffer=buf;src.loop=true;sf=ac.createBiquadFilter();sf.type='bandpass';sf.Q.value=1.4;sf.frequency.value=400;sg=ac.createGain();sg.gain.value=0;src.connect(sf).connect(sg).connect(ac.destination);src.start()};
- const scratch=v=>{if(!ac)return;const a=Math.min(1,Math.abs(v)/6),t=ac.currentTime;sg.gain.setTargetAtTime(a*.5,t,.03);sf.frequency.setTargetAtTime(250+a*2600,t,.03)};
- const tick=()=>{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(600,t+.03);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.05)};
+  const sr=ac.sampleRate,len=Math.floor(sr*1.2),buf=ac.createBuffer(1,len,sr),ch=buf.getChannelData(0);
+  const F=[[730,90,1],[1090,110,.5],[2440,160,.25]],form=f=>F.reduce((a,[c,w,g])=>a+g*Math.exp(-(((f-c)/w)**2)/2),0)+.02;
+  let ph=0;for(let i=0;i<len;i++){const t=i/sr,f0=150+60*Math.sin(t*2.1)+40*t;ph+=f0/sr;let v=0;for(let h=1;h<=28;h++){v+=form(h*f0)*Math.sin(2*Math.PI*h*ph)/Math.sqrt(h)}
+   const env=.35+.65*Math.abs(Math.sin(t*Math.PI*2.5));ch[i]=v*env*.5+(Math.random()*2-1)*.025}
+  const rev=ac.createBuffer(1,len,sr),rc=rev.getChannelData(0);for(let i=0;i<len;i++)rc[i]=ch[len-1-i];
+  const mk=b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.playbackRate.value=.01;g.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5000;s.connect(lp).connect(g).connect(ac.destination);s.start();return [s,g]};
+  [sF,gF]=mk(buf);[sR,gR]=mk(rev)};
+ const scratch=v=>{if(!ac)return;const t=ac.currentTime,a=Math.min(1,Math.abs(v)/4),rate=Math.max(.02,Math.min(3,Math.abs(v)/2.2));
+  sF.playbackRate.setTargetAtTime(rate,t,.015);sR.playbackRate.setTargetAtTime(rate,t,.015);
+  gF.gain.setTargetAtTime(v>0?a*.6:0,t,.012);gR.gain.setTargetAtTime(v<0?a*.6:0,t,.012)};
+ const tick=()=>{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(900,t);g.gain.setValueAtTime(.025,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.04)};
  const show=()=>{const k=idx(R);if(k===cur)return;if(cur>=0)tick();cur=k;spk.forEach((e,i)=>e.classList.toggle('on',i===k));const s=list[k%n],g=G[s.guest]||{en:''};$('#now-t').textContent=s.title;$('#now-a').textContent=g.en||'';};
  const set=(r,snap)=>{R=r;disc.classList.toggle('snap',!!snap);disc.style.transform=`rotate(${R}deg)`;lab.style.transform=`rotate(${-R}deg)`;show()};
  const snapTo=k=>{let t=-k*step;t+=Math.round((R-t)/360)*360;set(t,true)};
