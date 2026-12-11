@@ -337,10 +337,10 @@ nav a.s.on{background:color-mix(in srgb,var(--c) 62%,transparent);color:#000;-we
  box-shadow:0 40px 80px -20px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.4)}
 .disc::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.07) 12%,transparent 18% 50%,rgba(255,255,255,.06) 62%,transparent 68%)}
 .disc.dragging{cursor:grabbing}
-.disc.snap{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.disc.snap,.disc.snap .label{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .spokes{position:absolute;inset:0}
 .spk{position:absolute;left:50%;top:50%;width:50%;height:0;transform-origin:0 0}
-.spk b{position:absolute;left:40%;right:6%;top:0;transform:translateY(-50%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 clamp(11px,1.15vw,15px)/1.2 Geist,sans-serif;letter-spacing:-.01em;color:#5a5a5a;transition:color .3s,text-shadow .3s;cursor:pointer}
+.spk b{position:absolute;left:40%;right:6%;top:0;transform:translateY(-50%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 clamp(10px,1vw,13px)/1.2 Geist,sans-serif;letter-spacing:-.01em;color:#5a5a5a;transition:color .3s,text-shadow .3s;cursor:pointer}
 .spk.on b{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.55),0 0 28px var(--c)}
 .label{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .label .logo{width:72%;aspect-ratio:4559/641;color:#000}
@@ -349,7 +349,10 @@ nav a.s.on{background:color-mix(in srgb,var(--c) 62%,transparent);color:#000;-we
 .now .hint2{margin:0 0 18px;font-weight:600;font-size:15px}
 .now .nt{margin:0;font-weight:700;font-size:clamp(34px,4.6vw,68px);line-height:1;letter-spacing:-.045em}
 .now .na{margin:12px 0 28px;font-weight:700;font-size:clamp(16px,1.6vw,20px);color:var(--c)}
-@media(max-width:700px){.deck{grid-template-columns:minmax(0,1fr);gap:28px}.disc-wrap{width:92%}.spk b{font-size:10.5px}}
+@media(max-width:700px){.deck{grid-template-columns:minmax(0,1fr);gap:28px}.disc-wrap{width:92%}.spk b{font-size:9px}}
+/* text-only turntable: no disc, just the ring of titles */
+.disc{background:none!important;box-shadow:none!important}.disc::after,.label::after,.needle{display:none}
+.label{background:none;box-shadow:none}.label .logo{color:#fff}
 </style>
 </head>
 <body>
@@ -520,12 +523,12 @@ function playEp(id,t){openOv(`<div class="wide"><div><div class="frame"><iframe 
 
 function deck(){
  const list=seriesShorts('mix'),n=list.length;if(!n){$('#deck').remove();return}
- const G=Object.fromEntries(D.guests.map(g=>[g.key,g])),step=360/n,disc=$('#disc'),sp=$('#spokes');
- sp.innerHTML=list.map((s,i)=>`<span class="spk" data-k="${i}" style="transform:rotate(${i*step}deg)"><b>${esc(s.title)}</b></span>`).join('');
- const spk=[...sp.children];let R=0,cur=-1;
- const idx=r=>((Math.round(-r/step)%n)+n)%n;
- const show=()=>{const k=idx(R);if(k===cur)return;cur=k;spk.forEach((e,i)=>e.classList.toggle('on',i===k));const s=list[k],g=G[s.guest]||{en:''};$('#now-t').textContent=s.title;$('#now-a').textContent=g.en||'';};
- const set=(r,snap)=>{R=r;disc.classList.toggle('snap',!!snap);disc.style.transform=`rotate(${R}deg)`;show()};
+ const rep=n<24?Math.ceil(28/n):1,m=n*rep,G=Object.fromEntries(D.guests.map(g=>[g.key,g])),step=360/m,disc=$('#disc'),sp=$('#spokes');
+ sp.innerHTML=Array.from({length:m},(_,j)=>`<span class="spk" data-k="${j}" style="transform:rotate(${j*step}deg)"><b>${esc(list[j%n].title)}</b></span>`).join('');
+ const spk=[...sp.children],lab=disc.querySelector('.label');let R=0,cur=-1;
+ const idx=r=>((Math.round(-r/step)%m)+m)%m;
+ const show=()=>{const k=idx(R);if(k===cur)return;cur=k;spk.forEach((e,i)=>e.classList.toggle('on',i===k));const s=list[k%n],g=G[s.guest]||{en:''};$('#now-t').textContent=s.title;$('#now-a').textContent=g.en||'';};
+ const set=(r,snap)=>{R=r;disc.classList.toggle('snap',!!snap);disc.style.transform=`rotate(${R}deg)`;lab.style.transform=`rotate(${-R}deg)`;show()};
  const snapTo=k=>{let t=-k*step;t+=Math.round((R-t)/360)*360;set(t,true)};
  set(0);
  let drag=null;
@@ -533,11 +536,11 @@ function deck(){
  disc.addEventListener('pointerdown',e=>{disc.setPointerCapture(e.pointerId);disc.classList.add('dragging');drag={a:ang(e),r:R,moved:0,last:ang(e),t:performance.now(),v:0,tgt:e.target.closest('.spk')}});
  disc.addEventListener('pointermove',e=>{if(!drag)return;const a=ang(e);let d=a-drag.last;if(d>180)d-=360;if(d<-180)d+=360;drag.last=a;const now=performance.now();drag.v=d/Math.max(1,now-drag.t);drag.t=now;drag.moved+=Math.abs(d);set(R+d)});
  const end=()=>{if(!drag)return;disc.classList.remove('dragging');const d=drag;drag=null;
-  if(d.moved<4){if(d.tgt){const k=+d.tgt.dataset.k;if(k===cur)playFeed('mix',k);else snapTo(k)}return}
+  if(d.moved<4){if(d.tgt){const k=+d.tgt.dataset.k;if(k===cur)playFeed('mix',k%n);else snapTo(k)}return}
   let v=d.v*16,r=R;const spin=()=>{if(Math.abs(v)<.15){snapTo(idx(r));return}r+=v;v*=.94;set(r);requestAnimationFrame(spin)};spin()};
  disc.addEventListener('pointerup',end);disc.addEventListener('pointercancel',end);
- $('#now-play').addEventListener('click',()=>playFeed('mix',cur));
- disc.tabIndex=0;disc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();snapTo((cur+1)%n)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();snapTo((cur-1+n)%n)}if(e.key==='Enter')playFeed('mix',cur)});
+ $('#now-play').addEventListener('click',()=>playFeed('mix',cur%n));
+ disc.tabIndex=0;disc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();snapTo((cur+1)%m)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();snapTo((cur-1+m)%m)}if(e.key==='Enter')playFeed('mix',cur%n)});
 }
 function playFeed(series,start){
  const list=seriesShorts(series);const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
