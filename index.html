@@ -127,20 +127,22 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
 }
 
 
-/* moments: one sheet, 3x3 */
-.mo{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(72px,10vw,140px) max(5vw,16px)}
-.mo-title{font-weight:700;font-size:clamp(44px,5.2vw,88px);line-height:.92;letter-spacing:-.055em}
-.mo-title .ko{display:block;font-size:clamp(18px,1.9vw,24px);letter-spacing:-.04em;margin-top:22px;line-height:1.4}
-.mo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,.7vw,10px);width:min(54vw,calc(100svh - 120px))}
-.mo-grid button{all:unset;cursor:pointer;position:relative;aspect-ratio:1;overflow:hidden;border-radius:clamp(6px,1vw,14px);background:var(--card);clip-path:inset(12% round 14px);transition:clip-path 1s cubic-bezier(.2,.7,.1,1)}
-.mo-grid.in-view button{clip-path:inset(0 round 0)}
-.mo-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
-.mo-grid.in-view img{transform:none}
-.mo-grid button:hover img{transform:scale(1.06)}
-.mo-grid b{position:absolute;left:10px;right:10px;bottom:10px;font-size:clamp(13px,1.2vw,16px);line-height:1.2;text-shadow:0 1px 10px rgba(0,0,0,.8);visibility:hidden}
-.mo-grid button:hover b,.mo-grid button:focus-visible b{visibility:visible}
-.mo-grid button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-@media(max-width:700px){.mo{grid-template-columns:minmax(0,1fr);min-height:0;gap:32px}.mo-grid{width:100%}}
+/* moments: photos float around the title */
+.mo{position:relative;height:200vh}
+.mo-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mo-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:min(90vw,900px);text-align:center;font-weight:700;font-size:clamp(46px,7.4vw,120px);line-height:.9;letter-spacing:-.055em;pointer-events:none}
+.mo-title .ko{display:block;font-size:clamp(16px,1.7vw,22px);letter-spacing:-.04em;margin-top:22px;line-height:1.4}
+.fl{all:unset;position:absolute;left:0;top:0;cursor:pointer;width:calc(var(--w)*1vw);will-change:transform}
+.fl i{display:block;animation:float 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.fl img{width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;border-radius:clamp(10px,1.2vw,18px);transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.fl:hover img{transform:scale(1.04)}
+.fl:focus-visible img{outline:3px solid var(--c);outline-offset:3px}
+.fl.far img{filter:blur(3px) brightness(.7)}
+.fl.mid img{filter:brightness(.85)}
+.fl.front{z-index:3}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:700px){.fl{width:calc(var(--w)*1.45vw)}}
+@media(prefers-reduced-motion:reduce){.fl i{animation:none}}
 /* more quotes */
 .qrow-h{padding:clamp(72px,10vw,140px) max(5vw,16px) 24px}
 .qrow-h h2{margin:0;font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.045em;font-weight:700}
@@ -262,7 +264,7 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
    <p class="ko">아티스트·크리에이터 인터뷰 팟캐스트<span class="en">Conversations with artists and creators.</span></p>
   </div>
  </div>
- <div class="mo"><div class="mo-title">The<br>conversations.<span class="ko">카메라 앞, 소파 위에서 나눈 이야기들</span></div><div class="mo-grid" id="mo-grid"></div></div>
+ <div class="mo" id="mo"><div class="mo-stage" id="mo-stage"><div class="mo-title">The<br>conversations.<span class="ko">카메라 앞, 소파 위에서 나눈 이야기들</span></div></div></div>
  <div id="talk-quotes"></div>
  <div class="rail-h"><h2>Episodes</h2><div class="arrows" data-for="r-eps"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
  <div class="rail" id="r-eps"></div>
@@ -278,14 +280,6 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
   <div class="meta">
    <span class="sl logo" style="--m:url(logo/mix.svg)" role="img" aria-label="OTHERS mix"></span>
    <p class="ko">DJ들의 풀셋 믹스 영상<span class="en">One-hour sets, recorded at OTHERS studio.</span></p>
-  </div>
- </div>
- <div class="feat">
-  <div class="circ" data-grow><img src="img/p102.jpg" alt="OTHERS 스튜디오 원형 조명 앞의 DJ" loading="lazy"></div>
-  <div>
-   <h3>OTHERS mix</h3>
-   <p class="ko">원형 창이 있는 글라스 부스에서 국내외 DJ의 1시간 풀셋을 담아요. talk와 격주로 새 셋이 공개돼요.</p>
-   <p>Local and international DJs, one full hour each, played in our glass booth with the round window.</p>
   </div>
  </div>
  <div class="rail-h"><h2>Sets</h2></div>
@@ -363,11 +357,32 @@ function render(){
  $('#mix-sets').innerHTML=mix.map(g=>tv(g,'Play')).join('');
  splitQuotes();
 }
+// x,y = final centre (% of screen), w = width (vw), d = depth 0 far .. 1 near, ar = shape
+const SPOT=[[19,24,22,.9,'4/3'],[80,19,17,.6,'4/3'],[86,60,15,.4,'4/5'],[50,11,11,.25,'1'],[13,68,17,.55,'4/5'],[70,84,21,.85,'4/3'],[34,88,12,.35,'1'],[6,40,10,.2,'1'],[38,44,9,.15,'4/3']];
+const SPOT_M=[[27,22,30,.9,'4/5'],[77,17,26,.6,'1'],[83,75,26,.45,'4/5'],[50,9,15,.25,'1'],[17,73,24,.55,'1'],[55,88,30,.85,'4/3'],[48,71,13,.3,'1'],[7,47,14,.2,'1'],[93,43,14,.15,'1']];
+let fls=[];
 function renderMoments(){
  const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
- const el=$('#mo-grid');
- el.innerHTML=(D.moments||[]).slice(0,9).map(m=>{const g=G[m.guest];return g?`<button data-ep="${esc(g.ep)}" data-t="${esc(g.en)}" aria-label="${esc(g.en)} 에피소드 보기"><img src="${esc(m.img)}" alt="" loading="lazy"><b>${nm(g)}</b></button>`:`<button tabindex="-1" style="cursor:default"><img src="${esc(m.img)}" alt="" loading="lazy"></button>`}).join('');
- io.observe(el);
+ const st=$('#mo-stage');st.querySelectorAll('.fl').forEach(x=>x.remove());
+ const mob=innerWidth<=700,sp=mob?SPOT_M:SPOT;
+ (D.moments||[]).slice(0,9).forEach((m,i)=>{const g=G[m.guest],[x,y,w,d,ar]=sp[i];
+  st.insertAdjacentHTML('beforeend',`<button class="fl ${d<.3?'far':d<.6?'mid':d>.8?'front':''}" style="--w:${w};--ar:${ar};--dl:${(-i*.9).toFixed(1)}s" ${g?`data-ep="${esc(g.ep)}" data-t="${esc(g.en)}" aria-label="${esc(g.en)} 에피소드 보기"`:'tabindex="-1"'}><i><img src="${esc(m.img)}" alt="" loading="lazy"></i></button>`);
+ });
+ fls=[...st.querySelectorAll('.fl')].map((el,i)=>({el,s:sp[i]}));frame();
+}
+let mxp=0,myp=0;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mxp=e.clientX/innerWidth-.5;myp=e.clientY/innerHeight-.5;if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+let lastMob=innerWidth<=700;addEventListener('resize',()=>{const m=innerWidth<=700;if(m!==lastMob&&D){lastMob=m;renderMoments()}});
+function moFrame(vh){
+ const mo=$('#mo');if(!mo||!fls.length)return;const b=mo.getBoundingClientRect();
+ const p=reduce?1:clamp((-b.top+vh*.3)/(b.height-vh*.6));const e=1-Math.pow(1-p,3);
+ const W=innerWidth,H=vh;
+ for(const {el,s} of fls){const [x,y,w,d]=s;
+  const fx=x/100*W,fy=y/100*H,cx=W/2,cy=H/2;
+  const k=.25+.75*e;const px=cx+(fx-cx)*k+mxp*d*-40,py=cy+(fy-cy)*k+myp*d*-30-(e*d*60);
+  const sc=.55+.45*e;
+  el.style.transform=`translate(${(px-el.offsetWidth/2).toFixed(1)}px,${(py-el.offsetHeight/2).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+ }
 }
 // quotes rise word by word
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}},{threshold:.35});
@@ -406,6 +421,7 @@ function frame(){
  hs.style.setProperty('--ci',(34*(1-e)).toFixed(2)+'%');hs.style.setProperty('--cr',(28*(1-e)).toFixed(1)+'px');
  hs.style.setProperty('--ps',(1.25-.25*e).toFixed(3));hs.style.setProperty('--hs',(1-.32*e).toFixed(3));
  hs.style.setProperty('--sy',(40*(1-clamp(p*2-1))).toFixed(1)+'px');hs.style.setProperty('--sv',p>.5?'visible':'hidden');
+ moFrame(vh);
  if(!reduce){
   for(const s of slides){const b=s.getBoundingClientRect();const t=clamp((vh-b.top)/(vh+b.height));s.style.setProperty('--bx',(-t*18).toFixed(2)+'vw')}
   for(const g of grows){const b=g.getBoundingClientRect();const t=clamp((vh-b.top)/(vh*.8));g.style.setProperty('--fs',(.78+.22*t).toFixed(3))}
