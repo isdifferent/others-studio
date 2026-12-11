@@ -363,6 +363,7 @@ nav a.s.on{background:color-mix(in srgb,var(--c) 62%,transparent);color:#000;-we
 .grp.is-open .sh.front{z-index:60;transform:translateY(-18px) scale(1.04)!important;box-shadow:0 40px 70px -10px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.4)!important}
 .grp.is-open .sh:not(.front) .play{opacity:0;transition:opacity .2s}
 .grp.is-open .sh:not(.front) .t{opacity:0}
+.sh,.epc,.tv,.disc,.spk{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
@@ -477,7 +478,7 @@ function rail(series){
  const groups=[];list.forEach((s,i)=>{const last=groups[groups.length-1];if(last&&last.k===s.guest)last.items.push([s,i]);else groups.push({k:s.guest,items:[[s,i]]})});
  return groups.map(gr=>{const g=G[gr.k]||{en:''};
   const n=gr.items.length,ly=k=>gr.items[k]?`<span class="ly ly${k}"><img src="${thumb(gr.items[k][0].id,'oar2')}" onerror="this.remove()" alt="" loading="lazy"></span>`:'';
-  return `<div class="grp" data-n="${n}">${ly(2)}${ly(1)}${gr.items.map(([s,i],j)=>`<a class="sh type" style="--k:${j}" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="shade"></span>${j===0?(g.series==='mix'&&g.quote?`<span class="gname"><span class="mk">“</span>${esc(g.quote)}<span class="mk">”</span><small>${esc(g.en)}</small></span>`:`<span class="gname">${esc(g.ko||g.en)}${g.ko?`<small>${esc(g.en)}</small>`:''}</span>`):''}<span class="play"></span><span class="t">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`).join('')}${n>1?'<button class="fold" aria-label="접기"><span>←</span></button>':''}</div>`}).join('');
+  return `<div class="grp" data-n="${n}">${ly(2)}${ly(1)}${gr.items.map(([s,i],j)=>`<a class="sh type" style="--k:${j}" role="button" tabindex="0" data-href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="shade"></span>${j===0?(g.series==='mix'&&g.quote?`<span class="gname"><span class="mk">“</span>${esc(g.quote)}<span class="mk">”</span><small>${esc(g.en)}</small></span>`:`<span class="gname">${esc(g.ko||g.en)}${g.ko?`<small>${esc(g.en)}</small>`:''}</span>`):''}<span class="play"></span><span class="t">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`).join('')}${n>1?'<button class="fold" aria-label="접기"><span>←</span></button>':''}</div>`}).join('');
 }
 function render(){
  const talk=D.guests.filter(g=>g.series==='talk'),mix=D.guests.filter(g=>g.series==='mix');
@@ -540,6 +541,7 @@ const unlockAC=()=>{const c=getAC();if(!c)return;const b=c.createBuffer(1,1,2205
 ['touchend','pointerup','click'].forEach(t=>addEventListener(t,unlockAC,{passive:true,capture:true}));
 // soft glass "tick" when pressing any button
 function clickSnd(){const c=getAC();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(1300,t);o.frequency.exponentialRampToValueAtTime(700,t+.06);f.type='lowpass';f.frequency.value=3000;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(f).connect(g).connect(c.destination);o.start(t);o.stop(t+.1)}
+addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[role=button][data-href]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click()}});
 const FLAT=matchMedia('(max-width:700px),(hover:none)');
 function deck(){
  const list=seriesShorts('mix'),n=list.length;if(!n){$('#deck').remove();return}
