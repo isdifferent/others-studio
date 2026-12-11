@@ -367,6 +367,7 @@ nav a.s.on{background:color-mix(in srgb,var(--c) 62%,transparent);color:#000;-we
 .grp.is-open .sh~.sh{margin-left:calc(var(--w) * -.52)!important}
 .grp.is-open .sh.front{z-index:60;transform:translateY(-18px) scale(1.04)!important;box-shadow:0 40px 70px -10px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.4)!important}
 .grp.is-open .sh:not(.front) .play{opacity:0;transition:opacity .2s}
+.grp.is-open.live .sh,.grp.is-open.live .sh.front{transform:translateY(calc(var(--r,0) * -18px)) scale(calc(1 + var(--r,0) * .04))!important;transition:transform .18s linear,box-shadow .3s!important}
 .grp.is-open .sh:not(.front) .t{opacity:0}
 .sh,.epc,.tv,.disc,.spk{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 </style>
@@ -610,14 +611,14 @@ function playFeed(series,start){
 let pickT=0;
 document.querySelectorAll('.rail').forEach(r=>{let q=0;r.addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;if(Date.now()-pickT<700)return;
  const rb=r.getBoundingClientRect(),mid=rb.left+rb.width/2;
- r.querySelectorAll('.grp.is-open').forEach(g=>{let best=null,bd=1e9;g.querySelectorAll('.sh').forEach(c=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);if(d<bd){bd=d;best=c}});
+ r.querySelectorAll('.grp.is-open').forEach(g=>{g.classList.add('live');let best=null,bd=1e9;g.querySelectorAll('.sh').forEach(c=>{const b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);let t=Math.max(0,1-d/(b.width*.6));t=t*t*(3-2*t);c.style.setProperty('--r',t.toFixed(3));if(d<bd){bd=d;best=c}});
   if(best&&!best.classList.contains('front')){g.querySelectorAll('.sh.front').forEach(x=>x.classList.remove('front'));best.classList.add('front')}})})},{passive:true})});
 document.addEventListener('click',e=>{
  const ep=e.target.closest('[data-ep]');if(ep){e.preventDefault();playEp(ep.dataset.ep,ep.dataset.t);return}
  const fb=e.target.closest('.fold');if(fb){e.preventDefault();const g=fb.closest('.grp');g.classList.remove('is-open');g.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});return}
  const gp=e.target.closest('.grp');if(!gp)document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));
- if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');pickT=Date.now();gp.querySelectorAll('.sh').forEach((x,j)=>x.classList.toggle('front',j===0));return}
- if(gp&&gp.classList.contains('is-open')){const c=e.target.closest('.sh');if(c&&!c.classList.contains('front')){e.preventDefault();pickT=Date.now();gp.querySelectorAll('.sh.front').forEach(x=>x.classList.remove('front'));c.classList.add('front');return}}
+ if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.remove('live');gp.classList.add('is-open');pickT=Date.now();gp.querySelectorAll('.sh').forEach((x,j)=>x.classList.toggle('front',j===0));return}
+ if(gp&&gp.classList.contains('is-open')){const c=e.target.closest('.sh');if(c&&!c.classList.contains('front')){e.preventDefault();pickT=Date.now();gp.classList.remove('live');gp.querySelectorAll('.sh.front').forEach(x=>x.classList.remove('front'));c.classList.add('front');return}}
  const sh=e.target.closest('[data-feed]');if(sh){e.preventDefault();playFeed(sh.dataset.feed,+sh.dataset.i)}
 });
 
