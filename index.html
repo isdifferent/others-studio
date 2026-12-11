@@ -530,17 +530,25 @@ function deck(){
  sp.innerHTML=Array.from({length:m},(_,j)=>`<span class="spk" data-k="${j}" style="transform:rotate(${j*step}deg)"><b>${esc(list[j%n].title)}</b></span>`).join('');
  const spk=[...sp.children],lab=disc.querySelector('.label');let R=0,cur=-1;
  const idx=r=>((Math.round(-r/step)%m)+m)%m;
- const show=()=>{const k=idx(R);if(k===cur)return;cur=k;spk.forEach((e,i)=>e.classList.toggle('on',i===k));const s=list[k%n],g=G[s.guest]||{en:''};$('#now-t').textContent=s.title;$('#now-a').textContent=g.en||'';};
+ 
+ // sound: vinyl scratch follows spin speed, tick on each title
+ let ac=null,sg=null,sf=null;
+ const audio=()=>{if(ac){ac.resume();return}try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),ch=buf.getChannelData(0);let l=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;l=(l+.04*w)/1.04;ch[i]=l*3.2+(Math.random()<.0008?(Math.random()*2-1):0)}
+  const src=ac.createBufferSource();src.buffer=buf;src.loop=true;sf=ac.createBiquadFilter();sf.type='bandpass';sf.Q.value=1.4;sf.frequency.value=400;sg=ac.createGain();sg.gain.value=0;src.connect(sf).connect(sg).connect(ac.destination);src.start()};
+ const scratch=v=>{if(!ac)return;const a=Math.min(1,Math.abs(v)/6),t=ac.currentTime;sg.gain.setTargetAtTime(a*.5,t,.03);sf.frequency.setTargetAtTime(250+a*2600,t,.03)};
+ const tick=()=>{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(600,t+.03);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.05)};
+ const show=()=>{const k=idx(R);if(k===cur)return;if(cur>=0)tick();cur=k;spk.forEach((e,i)=>e.classList.toggle('on',i===k));const s=list[k%n],g=G[s.guest]||{en:''};$('#now-t').textContent=s.title;$('#now-a').textContent=g.en||'';};
  const set=(r,snap)=>{R=r;disc.classList.toggle('snap',!!snap);disc.style.transform=`rotate(${R}deg)`;lab.style.transform=`rotate(${-R}deg)`;show()};
  const snapTo=k=>{let t=-k*step;t+=Math.round((R-t)/360)*360;set(t,true)};
  set(0);
  let drag=null;
  const ang=e=>{const b=disc.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)*180/Math.PI};
- disc.addEventListener('pointerdown',e=>{disc.setPointerCapture(e.pointerId);disc.classList.add('dragging');drag={a:ang(e),r:R,moved:0,last:ang(e),t:performance.now(),v:0,tgt:e.target.closest('.spk')}});
- disc.addEventListener('pointermove',e=>{if(!drag)return;const a=ang(e);let d=a-drag.last;if(d>180)d-=360;if(d<-180)d+=360;drag.last=a;const now=performance.now();drag.v=d/Math.max(1,now-drag.t);drag.t=now;drag.moved+=Math.abs(d);set(R+d)});
+ disc.addEventListener('pointerdown',e=>{audio();disc.setPointerCapture(e.pointerId);disc.classList.add('dragging');drag={a:ang(e),r:R,moved:0,last:ang(e),t:performance.now(),v:0,tgt:e.target.closest('.spk')}});
+ disc.addEventListener('pointermove',e=>{if(!drag)return;const a=ang(e);let d=a-drag.last;if(d>180)d-=360;if(d<-180)d+=360;drag.last=a;const now=performance.now();drag.v=d/Math.max(1,now-drag.t);drag.t=now;drag.moved+=Math.abs(d);scratch(d);set(R+d)});
  const end=()=>{if(!drag)return;disc.classList.remove('dragging');const d=drag;drag=null;
-  if(d.moved<4){if(d.tgt){const k=+d.tgt.dataset.k;if(k===cur)playFeed('mix',k%n);else snapTo(k)}return}
-  let v=d.v*16,r=R;const spin=()=>{if(Math.abs(v)<.15){snapTo(idx(r));return}r+=v;v*=.94;set(r);requestAnimationFrame(spin)};spin()};
+  scratch(0);if(d.moved<4){if(d.tgt){const k=+d.tgt.dataset.k;if(k===cur)playFeed('mix',k%n);else snapTo(k)}return}
+  let v=d.v*16,r=R;const spin=()=>{if(Math.abs(v)<.15){scratch(0);snapTo(idx(r));return}r+=v;v*=.94;scratch(v);set(r);requestAnimationFrame(spin)};spin()};
  disc.addEventListener('pointerup',end);disc.addEventListener('pointercancel',end);
  $('#now-play').addEventListener('click',()=>playFeed('mix',cur%n));
  disc.tabIndex=0;disc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();snapTo((cur+1)%m)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();snapTo((cur-1+m)%m)}if(e.key==='Enter')playFeed('mix',cur%n)});
