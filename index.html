@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OTHERS archive</title>
+<meta name="claude:search" content="A dark, scroll-driven archive site for the OTHERS studio's talk, mix and live video series. Visitors scroll through huge type and black and white studio stills, read guest quotes that rise into place, play full episodes in a pop-up player and swipe through shorts in a vertical full-screen feed. Each series opens directly from its own link, like a product launch page.">
+<meta name="description" content="OTHERS talk · mix · live — What's your OTHERS?">
+<meta property="og:title" content="What's your OTHERS?">
+<meta property="og:description" content="OTHERS talk · mix · live archive">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, quiet, product-launch calm; few words, very large.
+   IDEA: the brochure's question card, grown into a keynote reveal.
+   PICTURE: full-bleed black and white studio stills that open up as you scroll.
+   COLOUR and TYPE: black, white, one series colour per section; Geist 600-800 + Noto Sans KR Bold.
+   LAYOUT: sticky full-screen scenes, then rails and lists; one column on phones. */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--talk:#8AC6AA;--mix:#E9D66B;--live:#F0937F;--card:#141414}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Geist,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.ko{font-family:"Noto Sans KR",Geist,sans-serif;font-weight:700;letter-spacing:-.04em;word-break:keep-all}
+img{display:block;max-width:100%}
+.logo{display:block;background:currentColor;-webkit-mask:var(--m) left center/contain no-repeat;mask:var(--m) left center/contain no-repeat}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 max(4vw,16px);background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+nav .logo{width:108px;height:16px;--m:url(logo/others.svg)}
+nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+nav a.s{display:flex;align-items:center;height:44px;padding:0 12px;font-weight:700;font-size:16px;border-radius:22px}
+nav a.s.on{background:var(--c);color:#000}
+
+/* hero */
+.hero{height:230vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.hero .ph{position:absolute;inset:0;clip-path:inset(var(--ci,34%) round var(--cr,28px))}
+.hero .ph img{width:100%;height:100%;object-fit:cover;transform:scale(var(--ps,1.25));filter:brightness(.55)}
+.hero h1{position:relative;margin:0;padding:0 5vw;font-weight:700;font-size:clamp(56px,13vw,200px);line-height:.92;letter-spacing:-.055em;text-align:center;transform:scale(var(--hs,1))}
+.hero h1 span{display:block}
+.hero .sub{position:absolute;bottom:max(7vh,40px);left:0;right:0;text-align:center;font-size:clamp(18px,2.2vw,24px);font-weight:600;padding:0 6vw;transform:translateY(var(--sy,40px));visibility:var(--sv,hidden)}
+.hero .sub .ko{display:block;margin-top:6px}
+.cue{position:absolute;bottom:22px;left:50%;width:2px;height:36px;background:#fff;transform:translateX(-50%);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0) scaleY(.4)}50%{transform:translate(-50%,8px) scaleY(1)}}
+
+/* series opener */
+.open{background:var(--c);color:#000;padding:clamp(88px,14vh,160px) 0 clamp(40px,6vw,72px);overflow:hidden}
+.big{font-weight:800;font-size:clamp(140px,34vw,520px);line-height:.8;letter-spacing:-.07em;white-space:nowrap;transform:translateX(var(--bx,0));will-change:transform;padding-left:3vw}
+.open .meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 5vw;align-items:end;padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
+.open .sl{height:clamp(28px,4vw,48px);width:100%;max-width:440px}
+.open p{margin:0;font-size:clamp(22px,2.6vw,34px);line-height:1.25;font-weight:700}
+.open p .en{display:block;font-family:Geist;font-weight:600;letter-spacing:-.02em;font-size:.62em;margin-top:8px}
+
+/* quotes */
+.quote{min-height:100vh;min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:12vh max(6vw,20px)}
+.quote.wph{padding:0}
+.quote .bgp{position:absolute;inset:0}
+.quote .bgp img{width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
+.quote .in{position:relative;max-width:1100px;margin:0 auto;padding:12vh max(6vw,20px)}
+.q{margin:0;font-size:clamp(30px,5.2vw,72px);line-height:1.18}
+.q .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.q .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.q.in-view .w>span{transform:none}
+.who{margin-top:28px;font-weight:700;font-size:clamp(18px,1.8vw,22px);color:var(--c)}
+
+/* rails */
+.rail-h{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:clamp(56px,8vw,112px) max(5vw,16px) 24px}
+.rail-h h2,.eps h2{margin:0;font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.045em;font-weight:700}
+.arrows{display:flex;gap:10px;flex:none}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:#222;color:#fff;font:700 18px Geist;cursor:pointer}
+.arrows button:hover{background:#333}.arrows button:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.sh{flex:none;width:clamp(200px,23vw,300px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;scroll-snap-align:start;background:var(--card);transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.sh:hover{transform:scale(1.025)}
+.sh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50%) 50%;filter:brightness(.7)}
+.sh .t{position:absolute;left:18px;right:18px;bottom:18px;font-weight:700;font-size:20px;line-height:1.2}
+.sh .t small{display:block;font-size:15px;margin-top:4px;font-weight:600;color:var(--c)}
+.sh .play{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.sh .play::after{content:"";border-left:12px solid #000;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.sh.type{background:var(--c);color:#000}
+.sh.type .big2{position:absolute;left:18px;right:18px;top:22px;font-weight:800;font-size:44px;line-height:.95;letter-spacing:-.05em}
+.sh.type .t small{color:#000}
+
+/* episodes */
+.eps{padding:clamp(72px,10vw,140px) max(5vw,16px) clamp(56px,8vw,112px)}
+.eps ol{list-style:none;margin:32px 0 0;padding:0;border-top:2px solid #fff}
+.eps li a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 0;border-bottom:2px solid #fff;transition:color .25s,padding .35s}
+.eps li a:hover{color:var(--c);padding-left:12px}
+.eps .n{font-weight:700;font-size:clamp(26px,4.4vw,60px);line-height:1.05;letter-spacing:-.045em}
+.eps .n .ko{font-size:.62em}
+.eps .d{font-weight:600;font-size:16px;white-space:nowrap}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:28px;height:48px;padding:0 22px;border-radius:24px;background:var(--c);color:#000;font-weight:700}
+
+/* mix feature */
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5vw;align-items:center;padding:clamp(64px,9vw,128px) max(5vw,16px) 0}
+.feat .circ{aspect-ratio:1;border-radius:50%;overflow:hidden;transform:scale(var(--fs,.8))}
+.feat .circ img{width:100%;height:100%;object-fit:cover}
+.feat h3{margin:0;font-size:clamp(40px,6vw,88px);line-height:.95;letter-spacing:-.05em;font-weight:800}
+.feat p{font-size:clamp(18px,1.8vw,22px);font-weight:600;margin:18px 0 0}
+
+/* live */
+.soon{padding:clamp(64px,9vw,128px) max(5vw,16px);font-size:clamp(30px,5vw,68px);font-weight:700;line-height:1.1;letter-spacing:-.045em}
+
+/* footer */
+footer{padding:clamp(96px,14vw,200px) max(5vw,16px) 40px}
+footer h2{margin:0;font-size:clamp(54px,11vw,170px);line-height:.92;letter-spacing:-.055em;font-weight:700}
+footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+.links a{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:24px;background:#fff;color:#000;font-weight:700}
+.links span{display:inline-flex;align-items:center;height:48px;font-weight:600;padding:0 6px}
+.studio{margin-top:72px;font-size:22px}.studio b{font-weight:600}.studio i{font-style:normal;font-weight:400}
+.note{margin-top:28px;font-size:14px;font-weight:500}
+
+@media(max-width:700px){
+ .open .meta,.feat{grid-template-columns:minmax(0,1fr)}
+ .arrows{display:none}
+ .sh{width:62vw}
+ .eps li a{grid-template-columns:minmax(0,1fr)}
+ .eps .d{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .q .w>span{transform:none;transition:none}.cue{animation:none}
+ .big{transform:none!important}
+}
+
+
+/* latest feature */
+.latest{padding:clamp(56px,8vw,112px) max(5vw,16px) 0}
+.latest h2{margin:0 0 20px;font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.045em;font-weight:700}
+.tv{display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--card);border:0;padding:0;cursor:pointer;color:#fff;text-align:left;font:inherit}
+.tv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.tv:hover img{transform:scale(1.03)}
+.tv .shade{position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.tv .cap{position:absolute;left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,36px);display:flex;justify-content:space-between;align-items:end;gap:16px}
+.tv .cap b{font-size:clamp(26px,4vw,56px);line-height:1;letter-spacing:-.045em;font-weight:700}
+.tv .cap b .ko{font-size:.55em}
+.pbtn{flex:none;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:24px;background:#fff;color:#000;font-weight:700;font-size:16px}
+.pbtn::before{content:"";border-left:11px solid #000;border-top:7px solid transparent;border-bottom:7px solid transparent}
+/* episode rows */
+.eps li button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 0;border-bottom:2px solid #fff;cursor:pointer;transition:color .25s,padding .35s}
+.eps li button:hover{color:var(--c);padding-left:12px}
+.eps li button:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.eps .th{width:clamp(96px,14vw,180px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--card)}
+.eps .th img{width:100%;height:100%;object-fit:cover}
+.eps .n small{display:block;font-size:15px;letter-spacing:0;font-weight:600;margin-top:6px;color:var(--c)}
+/* mix sets */
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:clamp(48px,6vw,80px) max(5vw,16px) 0}
+.sets .tv{border-radius:18px}.sets .tv .cap b{font-size:clamp(22px,2.4vw,32px)}
+/* overlay player */
+.ov{position:fixed;inset:0;z-index:50;background:#000;display:none}
+.ov.open{display:block}
+.ov .x{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font:700 22px/1 Geist;cursor:pointer}
+.ov .wide{position:absolute;inset:0;display:grid;place-items:center;padding:64px max(3vw,12px)}
+.ov .frame{width:min(100%,calc((100vh - 160px)*16/9));aspect-ratio:16/9;background:#111;border-radius:16px;overflow:hidden}
+.ov iframe{width:100%;height:100%;border:0;display:block}
+.ov .meta2{width:min(100%,calc((100vh - 160px)*16/9));display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;font-weight:700;font-size:clamp(18px,2vw,24px)}
+.ov .meta2 a{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.slide{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;position:relative}
+.slide .vbox{height:min(100%,calc(100vw*16/9));aspect-ratio:9/16;max-width:100vw;position:relative;background:#111;overflow:hidden}
+@media(min-width:701px){.slide .vbox{height:calc(100% - 48px);border-radius:20px}}
+.slide .vbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .vbox iframe{position:absolute;inset:0}
+.slide .lab{position:absolute;left:16px;right:16px;bottom:22px;z-index:2;pointer-events:none;font-weight:700;font-size:18px;line-height:1.3;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.slide .lab small{display:block;font-size:15px;color:var(--c)}
+.slide .lab a{pointer-events:auto;display:inline-block;margin-top:8px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;font-weight:700;font-size:14px;background:#fff;color:#000;border-radius:16px;padding:6px 12px;pointer-events:none;transition:visibility 0s 2.5s}
+.hint.gone{visibility:hidden}
+@media(max-width:700px){.sets{grid-template-columns:minmax(0,1fr)}.eps .th{display:none}.tv .cap{flex-direction:column;align-items:start}}
+</style>
+</head>
+<body>
+<nav aria-label="시리즈">
+ <a href="#top" aria-label="OTHERS 처음으로"><span class="logo" style="color:#fff"></span></a>
+ <ul>
+  <li><a class="s" href="#talk" style="--c:var(--talk)">talk</a></li>
+  <li><a class="s" href="#mix" style="--c:var(--mix)">mix</a></li>
+  <li><a class="s" href="#live" style="--c:var(--live)">live</a></li>
+ </ul>
+</nav>
+
+<section class="hero" id="top">
+ <div class="stick">
+  <div class="ph"><img src="img/p124.jpg" alt="OTHERS 스튜디오"></div>
+  <h1><span>What's</span><span>your</span><span>OTHERS?</span></h1>
+  <div class="sub">Every artist has something only they carry.<span class="ko">당신만의 OTHERS는 무엇인가요?</span></div>
+  <div class="cue" aria-hidden="true"></div>
+ </div>
+</section>
+
+<section id="talk" style="--c:var(--talk)">
+ <div class="open">
+  <div class="big" data-slide>talk.</div>
+  <div class="meta">
+   <span class="sl logo" style="--m:url(logo/talk.svg)" role="img" aria-label="OTHERS talk"></span>
+   <p class="ko">아티스트·크리에이터 인터뷰 팟캐스트<span class="en">Conversations with artists and creators.</span></p>
+  </div>
+ </div>
+ <div class="latest"><h2>Latest</h2><div id="talk-latest"></div></div>
+ <div id="talk-quotes"></div>
+ <div class="rail-h"><h2>Shorts</h2><div class="arrows" data-for="r-talk"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
+ <div class="rail" id="r-talk"></div>
+ <div class="eps"><h2>Episodes</h2><ol id="talk-eps"></ol>
+  <a class="more" href="https://www.youtube.com/playlist?list=PLOoG-sWxO1Gc">유튜브에서 전체 보기 →</a></div>
+</section>
+
+<section id="mix" style="--c:var(--mix)">
+ <div class="open">
+  <div class="big" data-slide>mix.</div>
+  <div class="meta">
+   <span class="sl logo" style="--m:url(logo/mix.svg)" role="img" aria-label="OTHERS mix"></span>
+   <p class="ko">DJ들의 풀셋 믹스 영상<span class="en">One-hour sets, recorded at OTHERS studio.</span></p>
+  </div>
+ </div>
+ <div class="feat">
+  <div class="circ" data-grow><img src="img/p102.jpg" alt="OTHERS 스튜디오 원형 조명 앞의 DJ" loading="lazy"></div>
+  <div id="mix-feat"></div>
+ </div>
+ <div class="sets" id="mix-sets"></div>
+ <div class="rail-h"><h2>Shorts</h2><div class="arrows" data-for="r-mix"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
+ <div class="rail" id="r-mix"></div>
+ <div style="height:clamp(56px,8vw,112px)"></div>
+</section>
+
+<section id="live" style="--c:var(--live)">
+ <div class="open">
+  <div class="big" data-slide>live.</div>
+  <div class="meta">
+   <span class="sl logo" style="--m:url(logo/live.svg)" role="img" aria-label="OTHERS live"></span>
+   <p class="ko">스튜디오 라이브 세션<span class="en">Live sessions from the studio.</span></p>
+  </div>
+ </div>
+ <div class="soon">첫 번째 live가<br>곧 열려요.</div>
+</section>
+
+<footer style="--c:#fff">
+ <h2>What's your OTHERS?<span class="ko">당신만의 OTHERS는 무엇인가요?</span></h2>
+ <div class="links">
+  <a href="https://www.instagram.com/othersxothers/">Instagram</a>
+  <a href="https://www.youtube.com/playlist?list=PLOoG-sWxO1Gc">YouTube · talk</a>
+  <a href="https://www.youtube.com/channel/UCFxGOEGvmcwmqoBukHeNJaw">YouTube · mix</a>
+  <span>contact@is-different.com</span>
+ </div>
+ <div class="studio"><b>OTHERS</b><i>studio™</i></div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="영상 보기">
+ <button class="x" id="ovx" aria-label="닫기">×</button>
+ <div id="ovbody"></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const thumb=(id,q)=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/${q}.jpg`;
+const yt=(id,short)=>short?`https://youtube.com/shorts/${encodeURIComponent(id)}`:`https://youtu.be/${encodeURIComponent(id)}`;
+const embed=id=>`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+const nm=g=>g.ko?`${esc(g.en)} <span class="ko">(${esc(g.ko)})</span>`:esc(g.en);
+// image fallback chain: maxres -> hq -> hide (type card shows through)
+window.thumbFail=img=>{const n=img.dataset.next;if(n){img.dataset.next='';img.src=n}else img.remove()};
+const im=(id,cls='')=>`<img ${cls} src="${thumb(id,'maxresdefault')}" data-next="${thumb(id,'hqdefault')}" onerror="thumbFail(this)" alt="" loading="lazy">`;
+
+let D;
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{});
+
+function tv(g,label){return `<button class="tv" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}">${im(g.ep)}<span class="shade"></span><span class="cap"><b>${nm(g)}</b><span class="pbtn">${esc(label)}</span></span></button>`}
+function rail(series){
+ const list=D.shorts.filter(s=>s.series===series);
+ const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
+ return list.map((s,i)=>{const g=G[s.guest]||{en:''};
+  return `<a class="sh type" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><span class="big2">${esc(g.ko||g.en)}</span><img src="${thumb(s.id,'oardefault')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="play"></span><span class="t" style="text-shadow:0 1px 10px rgba(0,0,0,.5)">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`}).join('');
+}
+function render(){
+ const talk=D.guests.filter(g=>g.series==='talk'),mix=D.guests.filter(g=>g.series==='mix');
+ $('#talk-latest').innerHTML=tv(talk[0],'본편 보기');
+ const qs=talk.filter(g=>g.quote).slice(0,4);
+ $('#talk-quotes').innerHTML=qs.map(g=>g.photo?
+  `<div class="quote wph"><div class="bgp"><img src="${esc(g.photo)}" alt="" loading="lazy"></div><div class="in"><p class="q ko" data-q>${esc(g.quote)}</p><div class="who">${esc(g.quoteBy||'')} ${nm(g)}</div></div></div>`:
+  `<div class="quote"><div class="in" style="padding:0"><p class="q ko" data-q>${esc(g.quote)}</p><div class="who">${g.quoteBy?esc(g.quoteBy)+' · ':''}${nm(g)}</div></div></div>`).join('');
+ $('#r-talk').innerHTML=rail('talk');$('#r-mix').innerHTML=rail('mix');
+ $('#talk-eps').innerHTML=talk.map(g=>`<li><button data-ep="${esc(g.ep)}" data-t="${esc(g.en)}"><span class="n">${nm(g)}${g.date?`<small>${esc(g.date.slice(5).replace('-','.'))}</small>`:''}</span><span class="th">${im(g.ep)}</span></button></li>`).join('');
+ const f=mix[0];
+ $('#mix-feat').innerHTML=`<h3>${esc(f.en)}</h3><p>OTHERS mix · Full set</p><button class="more" style="border:0;font:inherit;font-weight:700;cursor:pointer" data-ep="${esc(f.ep)}" data-t="${esc(f.en)}">풀셋 보기 →</button>`;
+ $('#mix-sets').innerHTML=mix.map(g=>tv(g,'Play')).join('');
+ splitQuotes();
+}
+// quotes rise word by word
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}},{threshold:.35});
+function splitQuotes(){for(const q of document.querySelectorAll('[data-q]')){q.innerHTML=q.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="transition-delay:${i*45}ms">${esc(w)}</span></span>`).join(' ');io.observe(q)}}
+
+// player overlay
+const ov=$('#ov'),body=$('#ovbody');let lastFocus=null,feedObs=null;
+function openOv(html){lastFocus=document.activeElement;body.innerHTML=html;ov.classList.add('open');document.documentElement.style.overflow='hidden';$('#ovx').focus()}
+function closeOv(){ov.classList.remove('open');body.innerHTML='';document.documentElement.style.overflow='';feedObs&&feedObs.disconnect();lastFocus&&lastFocus.focus()}
+$('#ovx').addEventListener('click',closeOv);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeOv()});
+function playEp(id,t){openOv(`<div class="wide"><div><div class="frame"><iframe src="${embed(id)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(t)}"></iframe></div><div class="meta2"><span>${esc(t)}</span><a href="${yt(id)}">YouTube에서 보기</a></div></div></div>`)}
+function playFeed(series,start){
+ const list=D.shorts.filter(s=>s.series===series);const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
+ openOv(`<div class="feed" id="feed" style="--c:var(--${series})">${list.map((s,i)=>`<div class="slide" data-i="${i}" data-id="${esc(s.id)}"><div class="vbox"><img src="${thumb(s.id,'oardefault')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" alt=""></div><div class="lab">${esc(s.title)}<small>${esc((G[s.guest]||{}).en||'')}</small><a href="${yt(s.id,1)}">YouTube에서 보기</a></div></div>`).join('')}</div><div class="hint" id="hint">위로 넘겨 다음 영상</div>`);
+ const feed=$('#feed');feed.children[start].scrollIntoView({behavior:'instant'});
+ setTimeout(()=>$('#hint')?.classList.add('gone'),10);
+ feedObs=new IntersectionObserver(es=>{for(const e of es){const box=e.target.querySelector('.vbox');const old=box.querySelector('iframe');
+  if(e.isIntersecting){if(!old)box.insertAdjacentHTML('beforeend',`<iframe src="${embed(e.target.dataset.id)}&loop=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="short"></iframe>`)}else if(old)old.remove()}},{root:feed,threshold:.6});
+ [...feed.children].forEach(c=>feedObs.observe(c));
+}
+document.addEventListener('click',e=>{
+ const ep=e.target.closest('[data-ep]');if(ep){e.preventDefault();playEp(ep.dataset.ep,ep.dataset.t);return}
+ const sh=e.target.closest('[data-feed]');if(sh){e.preventDefault();playFeed(sh.dataset.feed,+sh.dataset.i)}
+});
+
+// scroll scenes
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero=$('.hero'),hs=hero.querySelector('.stick'),slides=[...document.querySelectorAll('[data-slide]')],grows=[...document.querySelectorAll('[data-grow]')];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+let tick=false;
+function frame(){
+ tick=false;const vh=innerHeight;const r=hero.getBoundingClientRect();
+ const p=reduce?1:clamp(-r.top/(r.height-vh));const e=1-Math.pow(1-p,3);
+ hs.style.setProperty('--ci',(34*(1-e)).toFixed(2)+'%');hs.style.setProperty('--cr',(28*(1-e)).toFixed(1)+'px');
+ hs.style.setProperty('--ps',(1.25-.25*e).toFixed(3));hs.style.setProperty('--hs',(1-.32*e).toFixed(3));
+ hs.style.setProperty('--sy',(40*(1-clamp(p*2-1))).toFixed(1)+'px');hs.style.setProperty('--sv',p>.5?'visible':'hidden');
+ if(!reduce){
+  for(const s of slides){const b=s.getBoundingClientRect();const t=clamp((vh-b.top)/(vh+b.height));s.style.setProperty('--bx',(-t*18).toFixed(2)+'vw')}
+  for(const g of grows){const b=g.getBoundingClientRect();const t=clamp((vh-b.top)/(vh*.8));g.style.setProperty('--fs',(.78+.22*t).toFixed(3))}
+ }
+ let cur='';for(const id of['talk','mix','live']){if(document.getElementById(id).getBoundingClientRect().top<vh*.4)cur=id}
+ document.querySelectorAll('nav a.s').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',frame);frame();
+for(const a of document.querySelectorAll('.arrows')){
+ const rl=document.getElementById(a.dataset.for);const [pv,nx]=a.querySelectorAll('button');
+ const step=d=>rl.scrollBy({left:d*rl.clientWidth*.8,behavior:'smooth'});
+ pv.addEventListener('click',()=>step(-1));nx.addEventListener('click',()=>step(1));
+ rl.tabIndex=0;rl.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')step(1);if(ev.key==='ArrowLeft')step(-1)});
+}
+// QR per series: path /talk or hash #talk
+function go(){const k=(location.hash.slice(1)||location.pathname.split('/').filter(Boolean).pop()||'');const el=['talk','mix','live'].includes(k)&&document.getElementById(k);if(el)el.scrollIntoView({behavior:'instant'})}
+addEventListener('hashchange',go);setTimeout(go,80);
+}
+</script>
+</body>
+</html>

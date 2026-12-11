@@ -1,0 +1,22 @@
+name: Update videos
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # 3시간마다
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/update.py
+      - name: Commit if changed
+        run: |
+          if ! git diff --quiet data.json; then
+            git config user.name "others-bot"
+            git config user.email "others-bot@users.noreply.github.com"
+            git add data.json && git commit -m "영상 목록 자동 갱신" && git push
+          fi
