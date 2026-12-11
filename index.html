@@ -296,7 +296,7 @@ button.win:focus-visible .ring{outline:4px solid #fff;outline-offset:6px}
 .slide .lab a{pointer-events:auto;display:inline-block;margin-top:8px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;font-weight:700;font-size:14px;background:#fff;color:#000;border-radius:16px;padding:6px 12px;pointer-events:none;transition:visibility 0s 2.5s}
 .hint.gone{visibility:hidden}
-@media(max-width:700px){.sets .tv .shade{display:none}.sets .tv .cap{left:10px;right:10px;bottom:10px;flex-direction:row!important;align-items:center!important;padding:4px 4px 4px 14px;border-radius:14px;background:rgba(20,20,20,.22);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.sets .tv .cap b{font-size:17px!important}.sets .tv .pbtn{height:36px;padding:0 16px;font-size:14px}}
+@media(max-width:700px){.sets .tv .shade{display:none}.sets .tv .cap{left:auto;right:12px;bottom:12px;flex-direction:row!important}.sets .tv .cap b{font-size:17px!important}.sets .tv .pbtn{height:36px;padding:0 16px;font-size:14px}}
 @media(max-width:700px){.sets{grid-template-columns:minmax(0,1fr)}.eps .th{display:none}.tv .cap{flex-direction:column;align-items:start}}
 
 /* glass buttons */
@@ -306,6 +306,7 @@ button.win:focus-visible .ring{outline:4px solid #fff;outline-offset:6px}
 .sh .play::after,.epc .th16 .play::after{border-left-color:#fff}
 .pbtn::before{border-left-color:#fff}
 nav a.s.on{background:color-mix(in srgb,var(--c) 62%,transparent);color:#000;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:var(--glass-b)}
+.sets .tv .shade{display:none}.sets .tv .cap{justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -404,7 +405,7 @@ const im=(id,cls='',ph='')=>`<img ${cls} src="${thumb(id,'maxresdefault')}" data
 let D;
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{});
 
-function tv(g,label){return `<button class="tv" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}">${im(g.ep,'',g.photo||'')}<span class="shade"></span><span class="cap"><b>${nm(g)}</b><span class="pbtn">${esc(label)}</span></span></button>`}
+function tv(g,label,bare){return `<button class="tv" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}" aria-label="${esc(g.en)} ${esc(label)}">${im(g.ep,'',g.photo||'')}<span class="shade"></span><span class="cap">${bare?'':`<b>${nm(g)}</b>`}<span class="pbtn">${esc(label)}</span></span></button>`}
 function seriesShorts(series){
  const list=D.shorts.filter(s=>s.series===series),order=[];
  for(const s of list)if(!order.includes(s.guest))order.push(s.guest);
@@ -428,7 +429,7 @@ function render(){
   `<div class="quote"><div class="in" style="padding:0"><p class="q ko" data-q>${esc(g.quote)}</p><div class="who">${g.quoteBy?esc(g.quoteBy)+' · ':''}${nm(g)}</div></div></div>`).join('');
  $('#r-talk').innerHTML=rail('talk');$('#r-mix').innerHTML=rail('mix');
  $('#r-eps').innerHTML=talk.map(g=>`<button class="epc" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}"><span class="th16"><img src="${thumb(g.ep,'maxresdefault')}" data-next="${thumb(g.ep,'hqdefault')}" data-photo="${esc(g.photo||'')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy"><span class="play"></span></span><span class="nm">${esc(g.en)}${g.ko?` <span class="ko">${esc(g.ko)}</span>`:''}${g.date?`<small>${esc(g.date.replace(/-/g,'.'))}</small>`:''}</span></button>`).join('')+`<a class="epc next" href="https://www.instagram.com/othersxothers/"><span class="th16"><span>Next <i>→</i></span></span><span class="nm">다음 이야기<small>@othersxothers</small></span></a>`;
- $('#mix-sets').innerHTML=mix.map(g=>tv(g,'Play')).join('');
+ $('#mix-sets').innerHTML=mix.map(g=>tv(g,'Play',1)).join('');
  splitQuotes();
 }
 // x,y = final centre (% of screen), w = width (vw), d = depth 0 far .. 1 near, ar = shape
