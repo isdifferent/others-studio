@@ -285,7 +285,6 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
    <p class="ko">아티스트·크리에이터 인터뷰 팟캐스트<span class="en">Conversations with artists and creators.</span></p>
   </div>
  </div>
- <div class="mo" id="mo"><div class="mo-stage" id="mo-stage"></div></div>
  <div id="talk-quotes"></div>
  <div class="rail-h"><h2>Episodes</h2><div class="arrows" data-for="r-eps"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
  <div class="rail" id="r-eps"></div>
@@ -388,7 +387,7 @@ const SPOT_M=[[27,22,30,.9,'4/5'],[77,17,26,.6,'1'],[83,75,26,.45,'4/5'],[50,9,1
 let fls=[];
 function renderMoments(){
  const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
- const st=$('#mo-stage');st.querySelectorAll('.fl').forEach(x=>x.remove());
+ const st=$('#mo-stage');if(!st)return;st.querySelectorAll('.fl').forEach(x=>x.remove());
  const mob=innerWidth<=700,sp=mob?SPOT_M:SPOT;
  (D.moments||[]).slice(0,9).forEach((m,i)=>{const g=G[m.guest],[x,y,w,d,ar]=sp[i];
   st.insertAdjacentHTML('beforeend',`<button class="fl ${d<.3?'far':d<.6?'mid':d>.8?'front':''}" style="--w:${w};--ar:${ar};--dl:${(-i*.9).toFixed(1)}s" ${g?`data-ep="${esc(g.ep)}" data-t="${esc(g.en)}" aria-label="${esc(g.en)} 에피소드 보기"`:'tabindex="-1"'}><i><img src="${esc(m.img)}" alt="" loading="lazy"></i></button>`);
