@@ -167,18 +167,35 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
 .epc.next .th16{display:grid;place-items:center;font-weight:800;font-size:clamp(34px,5vw,72px);letter-spacing:-.05em;border:2px solid var(--c);background:transparent}
 .epc.next .th16 i{font-style:normal;color:var(--c)}
 /* shorts grouped by guest */
-.grp{flex:none;display:flex;position:relative;scroll-snap-align:start;margin-right:22px;--w:clamp(200px,23vw,300px)}
-.grp .sh{width:var(--w);scroll-snap-align:none;transition:width .6s cubic-bezier(.2,.7,.1,1),margin .6s cubic-bezier(.2,.7,.1,1),transform .5s cubic-bezier(.2,.7,.1,1)}
-.grp .sh:first-child{box-shadow:8px 0 0 -3px #3a3a3a,16px 0 0 -6px #262626;transition:box-shadow .4s,transform .5s cubic-bezier(.2,.7,.1,1)}
+.grp{flex:none;display:flex;position:relative;scroll-snap-align:start;margin-right:40px;--w:clamp(200px,23vw,300px);perspective:1400px}
+.grp .sh{width:var(--w);scroll-snap-align:none;transform-origin:left center}
+.grp .sh:first-of-type{z-index:3;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
 .grp .sh~.sh{width:0;margin-left:0}
-.grp.open .sh~.sh{width:var(--w);margin-left:12px}
-.grp.open .sh:first-child{box-shadow:none}
-@media(hover:hover){.grp:hover .sh~.sh{width:var(--w);margin-left:12px}.grp:hover .sh:first-child{box-shadow:none}}
-.grp:focus-within .sh~.sh{width:var(--w);margin-left:12px}
+/* stacked layers behind the cover (real thumbnails of the next shorts) */
+.grp .ly{position:absolute;top:0;left:0;width:var(--w);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#222;transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.1,1),visibility 0s;pointer-events:none}
+.grp .ly img{width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
+.grp .ly1{z-index:2;transform:translate3d(10px,0,-40px)}
+.grp .ly2{z-index:1;transform:translate3d(20px,0,-80px)}
+.grp .cnt{position:absolute;z-index:4;left:18px;bottom:96px;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:#fff;color:#000;font-weight:700;font-size:15px;visibility:hidden;pointer-events:none}
+@media(hover:hover){
+ .grp:not(.is-open):hover .sh:first-of-type{transform:rotateY(14deg) scale(.98)}
+ .grp:not(.is-open):hover .ly1{transform:translate3d(46px,0,-90px) rotateY(14deg)}
+ .grp:not(.is-open):hover .ly2{transform:translate3d(84px,0,-180px) rotateY(14deg)}
+ .grp:not(.is-open):hover .cnt{visibility:visible}
+}
+.grp:not(.is-open):focus-within .cnt{visibility:visible}
+@media(hover:none){.grp:not(.is-open) .cnt{visibility:visible}}
+/* opened: the layers unfold one by one like pages turning flat */
+.grp.is-open .ly{visibility:hidden}
+.grp.is-open .sh~.sh{width:var(--w);margin-left:12px;animation:unfold .8s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--k)*70ms)}
+@keyframes unfold{from{transform:translateX(calc(-100% - 12px)) rotateY(-75deg) translateZ(-120px)}to{transform:none}}
+.grp.is-open{margin-right:22px}
+.grp:not(.is-open)[data-n="1"] .cnt,.grp[data-n="1"] .ly{display:none}
 .sh .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 30%,transparent 55%,rgba(0,0,0,.8))}
 .sh .gname{position:absolute;left:18px;right:64px;top:18px;font-weight:800;font-size:clamp(24px,2.4vw,30px);line-height:1;letter-spacing:-.045em}
 .sh .gname small{display:block;font-family:Geist;font-size:15px;letter-spacing:0;font-weight:700;margin-top:8px;color:var(--c)}
 @media(max-width:700px){.grp{--w:62vw}}
+@media(prefers-reduced-motion:reduce){.grp.is-open .sh~.sh{animation:none}}
 .grid9{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1vw,14px);margin-top:28px}
 .cell{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;position:relative}
 .cell .sq{display:block;position:relative;aspect-ratio:1;overflow:hidden;border-radius:clamp(8px,1.4vw,18px);background:var(--card)}
@@ -342,7 +359,8 @@ function rail(series){
  const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
  const groups=[];list.forEach((s,i)=>{const last=groups[groups.length-1];if(last&&last.k===s.guest)last.items.push([s,i]);else groups.push({k:s.guest,items:[[s,i]]})});
  return groups.map(gr=>{const g=G[gr.k]||{en:''};
-  return `<div class="grp">${gr.items.map(([s,i],j)=>`<a class="sh type" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="shade"></span>${j===0?`<span class="gname">${esc(g.ko||g.en)}<small>${gr.items.length} shorts</small></span>`:''}<span class="play"></span><span class="t">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`).join('')}</div>`}).join('');
+  const n=gr.items.length,ly=k=>gr.items[k]?`<span class="ly ly${k}"><img src="${thumb(gr.items[k][0].id,'oar2')}" onerror="this.remove()" alt="" loading="lazy"></span>`:'';
+  return `<div class="grp" data-n="${n}">${ly(2)}${ly(1)}${gr.items.map(([s,i],j)=>`<a class="sh type" style="--k:${j}" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="shade"></span>${j===0?`<span class="gname">${esc(g.ko||g.en)}<small>${n} shorts</small></span>`:''}<span class="play"></span><span class="t">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`).join('')}<span class="cnt">${n}편 · 눌러서 펼치기</span></div>`}).join('');
 }
 function render(){
  const talk=D.guests.filter(g=>g.series==='talk'),mix=D.guests.filter(g=>g.series==='mix');
@@ -406,7 +424,7 @@ function playFeed(series,start){
 }
 document.addEventListener('click',e=>{
  const ep=e.target.closest('[data-ep]');if(ep){e.preventDefault();playEp(ep.dataset.ep,ep.dataset.t);return}
- const gp=e.target.closest('.grp');if(gp&&!gp.classList.contains('open')&&!matchMedia('(hover:hover)').matches&&gp.children.length>1){e.preventDefault();document.querySelectorAll('.grp.open').forEach(x=>x.classList.remove('open'));gp.classList.add('open');return}
+ const gp=e.target.closest('.grp');if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');return}
  const sh=e.target.closest('[data-feed]');if(sh){e.preventDefault();playFeed(sh.dataset.feed,+sh.dataset.i)}
 });
 
