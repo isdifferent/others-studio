@@ -132,7 +132,8 @@
     "Rodri"
    ],
    "photo": "img/mix/rodri.jpg",
-   "orb": "img/mix/rodri_o.jpg"
+   "orb": "img/mix/rodri_o.jpg",
+   "quote": "Groove first"
   },
   {
    "key": "fuzz",
@@ -144,7 +145,8 @@
     "FUZZ"
    ],
    "photo": "img/mix/fuzz.jpg",
-   "orb": "img/mix/fuzz_o.jpg"
+   "orb": "img/mix/fuzz_o.jpg",
+   "quote": "Fast booty music"
   },
   {
    "key": "brysonhill",
@@ -157,7 +159,8 @@
     "BRYSON HILL"
    ],
    "photo": "img/mix/brysonhill.jpg",
-   "orb": "img/mix/brysonhill_o.jpg"
+   "orb": "img/mix/brysonhill_o.jpg",
+   "quote": "Nice and easy"
   }
  ],
  "shorts": [
