@@ -538,13 +538,15 @@ function deck(){
   const F=[[730,90,1],[1090,110,.5],[2440,160,.25]],form=f=>F.reduce((a,[c,w,g])=>a+g*Math.exp(-(((f-c)/w)**2)/2),0)+.02;
   let ph=0;for(let i=0;i<len;i++){const t=i/sr,f0=150+60*Math.sin(t*2.1)+40*t;ph+=f0/sr;let v=0;for(let h=1;h<=28;h++){v+=form(h*f0)*Math.sin(2*Math.PI*h*ph)/Math.sqrt(h)}
    const env=.35+.65*Math.abs(Math.sin(t*Math.PI*2.5));ch[i]=v*env*.5+(Math.random()*2-1)*.025}
+  {let m=0;for(let i=0;i<len;i++)m=Math.max(m,Math.abs(ch[i]));for(let i=0;i<len;i++)ch[i]*=.95/m}
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;const out=ac.createGain();out.gain.value=1.6;comp.connect(out).connect(ac.destination);
   const rev=ac.createBuffer(1,len,sr),rc=rev.getChannelData(0);for(let i=0;i<len;i++)rc[i]=ch[len-1-i];
-  const mk=b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.playbackRate.value=.01;g.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5000;s.connect(lp).connect(g).connect(ac.destination);s.start();return [s,g]};
+  const mk=b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.playbackRate.value=.01;g.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5000;s.connect(lp).connect(g).connect(comp);s.start();return [s,g]};
   [sF,gF]=mk(buf);[sR,gR]=mk(rev)};
- const scratch=v=>{if(!ac)return;const t=ac.currentTime,a=Math.min(1,Math.abs(v)/4),rate=Math.max(.02,Math.min(3,Math.abs(v)/2.2));
+ const scratch=v=>{if(!ac)return;const t=ac.currentTime,a=Math.min(1,Math.abs(v)/1.5),rate=Math.max(.02,Math.min(3,Math.abs(v)/2.2));
   sF.playbackRate.setTargetAtTime(rate,t,.015);sR.playbackRate.setTargetAtTime(rate,t,.015);
-  gF.gain.setTargetAtTime(v>0?a*.6:0,t,.012);gR.gain.setTargetAtTime(v<0?a*.6:0,t,.012)};
- const tick=()=>{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(900,t);g.gain.setValueAtTime(.025,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.04)};
+  gF.gain.setTargetAtTime(v>0?a:0,t,.012);gR.gain.setTargetAtTime(v<0?a:0,t,.012)};
+ const tick=()=>{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(900,t);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.04)};
  const show=()=>{const k=idx(R);if(k===cur)return;if(cur>=0)tick();cur=k;spk.forEach((e,i)=>e.classList.toggle('on',i===k));const s=list[k%n],g=G[s.guest]||{en:''};$('#now-t').textContent=s.title;$('#now-a').textContent=g.en||'';};
  const set=(r,snap)=>{R=r;disc.classList.toggle('snap',!!snap);disc.style.transform=`rotate(${R}deg)`;lab.style.transform=`rotate(${-R}deg)`;show()};
  const snapTo=k=>{let t=-k*step;t+=Math.round((R-t)/360)*360;set(t,true)};
