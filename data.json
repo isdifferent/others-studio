@@ -132,7 +132,6 @@
     "Rodri"
    ],
    "photo": "img/mix/rodri.jpg",
-   "orb": "img/mix/rodri_o.jpg",
    "quote": "Groove first"
   },
   {
@@ -145,7 +144,6 @@
     "FUZZ"
    ],
    "photo": "img/mix/fuzz.jpg",
-   "orb": "img/mix/fuzz_o.jpg",
    "quote": "Fast booty music"
   },
   {
@@ -159,7 +157,6 @@
     "BRYSON HILL"
    ],
    "photo": "img/mix/brysonhill.jpg",
-   "orb": "img/mix/brysonhill_o.jpg",
    "quote": "Nice and easy"
   }
  ],
@@ -457,44 +454,6 @@
    "title": "Nice and easy groove",
    "guest": "brysonhill",
    "series": "mix"
-  }
- ],
- "moments": [
-  {
-   "img": "img/m/m_bewhy.jpg",
-   "guest": "bewhy"
-  },
-  {
-   "img": "img/m/m_won.jpg",
-   "guest": "wonologue"
-  },
-  {
-   "img": "img/m/m_kwon.jpg",
-   "guest": "kwontwins"
-  },
-  {
-   "img": "img/m/m_card.jpg",
-   "guest": ""
-  },
-  {
-   "img": "img/m/m_kino.jpg",
-   "guest": "kino"
-  },
-  {
-   "img": "img/m/m_yoo.jpg",
-   "guest": "yoohyunjoon"
-  },
-  {
-   "img": "img/m/m_big.jpg",
-   "guest": "bignaughty"
-  },
-  {
-   "img": "img/m/m_ion.jpg",
-   "guest": "ion"
-  },
-  {
-   "img": "img/m/m_kwon2.jpg",
-   "guest": "kwontwins"
   }
  ]
 }
