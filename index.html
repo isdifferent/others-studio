@@ -540,7 +540,6 @@ const unlockAC=()=>{const c=getAC();if(!c)return;const b=c.createBuffer(1,1,2205
 ['touchend','pointerup','click'].forEach(t=>addEventListener(t,unlockAC,{passive:true,capture:true}));
 // soft glass "tick" when pressing any button
 function clickSnd(){const c=getAC();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(1300,t);o.frequency.exponentialRampToValueAtTime(700,t+.06);f.type='lowpass';f.frequency.value=3000;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(f).connect(g).connect(c.destination);o.start(t);o.stop(t+.1)}
-addEventListener('pointerdown',e=>{if(e.target.closest('button,.pbtn,.play,.links a,.more,nav a,.sh,.epc'))clickSnd()},{passive:true,capture:true});
 const FLAT=matchMedia('(max-width:700px),(hover:none)');
 function deck(){
  const list=seriesShorts('mix'),n=list.length;if(!n){$('#deck').remove();return}
