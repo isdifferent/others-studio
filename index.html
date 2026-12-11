@@ -72,7 +72,7 @@ nav a.s.on{background:var(--c);color:#000}
 .arrows{display:flex;gap:10px;flex:none}
 .arrows button{width:44px;height:44px;border-radius:50%;border:0;background:#222;color:#fff;font:700 18px Geist;cursor:pointer}
 .arrows button:hover{background:#333}.arrows button:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);padding:0 max(5vw,16px) 8px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .sh{flex:none;width:clamp(200px,23vw,300px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;scroll-snap-align:start;background:var(--card);transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 .sh:hover{transform:scale(1.025)}
@@ -81,9 +81,9 @@ nav a.s.on{background:var(--c);color:#000}
 .sh .t small{display:block;font-size:15px;margin-top:4px;font-weight:600;color:var(--c)}
 .sh .play{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .sh .play::after{content:"";border-left:12px solid #000;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
-.sh.type{background:var(--c);color:#000}
-.sh.type .big2{position:absolute;left:18px;right:18px;top:22px;font-weight:800;font-size:44px;line-height:.95;letter-spacing:-.05em}
-.sh.type .t small{color:#000}
+.sh.type{background:var(--card);color:#fff}
+.sh.type .big2{position:absolute;left:18px;right:18px;top:22px;color:var(--c);font-weight:800;font-size:44px;line-height:.95;letter-spacing:-.05em}
+.sh.type .t small{color:var(--c)}
 
 /* episodes */
 .eps{padding:clamp(72px,10vw,140px) max(5vw,16px) clamp(56px,8vw,112px)}
@@ -118,7 +118,6 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
 @media(max-width:700px){
  .open .meta,.feat{grid-template-columns:minmax(0,1fr)}
  .arrows{display:none}
- .sh{width:62vw}
  .eps li a{grid-template-columns:minmax(0,1fr)}
  .eps .d{font-size:15px}
 }
@@ -128,20 +127,56 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
 }
 
 
-/* moments: vertical scroll moves photos sideways */
-.mo{position:relative;height:var(--mh,400vh)}
-.mo-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
-.mo-track{display:flex;gap:clamp(12px,2vw,28px);padding:0 max(5vw,16px);align-items:center;transform:translateX(var(--mx,0));will-change:transform}
-.mo-title{flex:none;width:clamp(260px,34vw,520px);font-weight:700;font-size:clamp(44px,6.4vw,104px);line-height:.92;letter-spacing:-.055em}
+/* moments: one sheet, 3x3 */
+.mo{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(72px,10vw,140px) max(5vw,16px)}
+.mo-title{font-weight:700;font-size:clamp(44px,5.2vw,88px);line-height:.92;letter-spacing:-.055em}
 .mo-title .ko{display:block;font-size:clamp(18px,1.9vw,24px);letter-spacing:-.04em;margin-top:22px;line-height:1.4}
-.mo-card{flex:none;margin:0;width:clamp(280px,58vw,900px)}
-.mo-card:nth-child(3n){width:clamp(240px,34vw,520px)}
-.mo-card img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px}
-.mo-card:nth-child(3n) img{aspect-ratio:4/5}
-.mo-card figcaption{margin-top:14px;font-weight:700;font-size:clamp(17px,1.6vw,20px)}
-.mo-card figcaption .ko{font-size:.85em}
-@media(max-width:700px){.mo-card{width:84vw}.mo-card:nth-child(3n){width:64vw}.mo-title{width:78vw}}
-/* episode grid */
+.mo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,.7vw,10px);width:min(54vw,calc(100svh - 120px))}
+.mo-grid button{all:unset;cursor:pointer;position:relative;aspect-ratio:1;overflow:hidden;border-radius:clamp(6px,1vw,14px);background:var(--card);clip-path:inset(12% round 14px);transition:clip-path 1s cubic-bezier(.2,.7,.1,1)}
+.mo-grid.in-view button{clip-path:inset(0 round 0)}
+.mo-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.mo-grid.in-view img{transform:none}
+.mo-grid button:hover img{transform:scale(1.06)}
+.mo-grid b{position:absolute;left:10px;right:10px;bottom:10px;font-size:clamp(13px,1.2vw,16px);line-height:1.2;text-shadow:0 1px 10px rgba(0,0,0,.8);visibility:hidden}
+.mo-grid button:hover b,.mo-grid button:focus-visible b{visibility:visible}
+.mo-grid button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:700px){.mo{grid-template-columns:minmax(0,1fr);min-height:0;gap:32px}.mo-grid{width:100%}}
+/* more quotes */
+.qrow-h{padding:clamp(72px,10vw,140px) max(5vw,16px) 24px}
+.qrow-h h2{margin:0;font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.045em;font-weight:700}
+.qc{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:clamp(280px,34vw,460px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;position:relative;scroll-snap-align:start;background:var(--card);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,2.4vw,32px)}
+.qc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.38);transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.qc:hover img{transform:scale(1.04)}
+.qc p{position:relative;margin:0;font-size:clamp(22px,2.2vw,30px);line-height:1.3}
+.qc p .mk{color:var(--c)}
+.qc span{position:relative;margin-top:16px;font-weight:700;font-size:16px;color:var(--c)}
+.qc:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+/* episodes rail */
+.epc{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:clamp(300px,46vw,680px);scroll-snap-align:start}
+.epc .th16{display:block;position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--card)}
+.epc .th16 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.epc:hover .th16 img{transform:scale(1.04)}
+.epc .th16 .play{position:absolute;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.epc .th16 .play::after{content:"";border-left:13px solid #000;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.epc .nm{display:block;margin-top:14px;font-weight:700;font-size:clamp(20px,2.2vw,28px);line-height:1.15;letter-spacing:-.03em}
+.epc .nm .ko{font-size:.78em}
+.epc .nm small{display:block;font-size:15px;letter-spacing:0;margin-top:6px;color:var(--c)}
+.epc:focus-visible .th16{outline:3px solid var(--c);outline-offset:3px}
+.epc.next .th16{display:grid;place-items:center;font-weight:800;font-size:clamp(34px,5vw,72px);letter-spacing:-.05em;border:2px solid var(--c);background:transparent}
+.epc.next .th16 i{font-style:normal;color:var(--c)}
+/* shorts grouped by guest */
+.grp{flex:none;display:flex;position:relative;scroll-snap-align:start;margin-right:22px;--w:clamp(200px,23vw,300px)}
+.grp .sh{width:var(--w);scroll-snap-align:none;transition:width .6s cubic-bezier(.2,.7,.1,1),margin .6s cubic-bezier(.2,.7,.1,1),transform .5s cubic-bezier(.2,.7,.1,1)}
+.grp .sh:first-child{box-shadow:8px 0 0 -3px #3a3a3a,16px 0 0 -6px #262626;transition:box-shadow .4s,transform .5s cubic-bezier(.2,.7,.1,1)}
+.grp .sh~.sh{width:0;margin-left:0}
+.grp.open .sh~.sh{width:var(--w);margin-left:12px}
+.grp.open .sh:first-child{box-shadow:none}
+@media(hover:hover){.grp:hover .sh~.sh{width:var(--w);margin-left:12px}.grp:hover .sh:first-child{box-shadow:none}}
+.grp:focus-within .sh~.sh{width:var(--w);margin-left:12px}
+.sh .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 30%,transparent 55%,rgba(0,0,0,.8))}
+.sh .gname{position:absolute;left:18px;right:64px;top:18px;font-weight:800;font-size:clamp(24px,2.4vw,30px);line-height:1;letter-spacing:-.045em}
+.sh .gname small{display:block;font-family:Geist;font-size:15px;letter-spacing:0;font-weight:700;margin-top:8px;color:var(--c)}
+@media(max-width:700px){.grp{--w:62vw}}
 .grid9{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1vw,14px);margin-top:28px}
 .cell{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;position:relative}
 .cell .sq{display:block;position:relative;aspect-ratio:1;overflow:hidden;border-radius:clamp(8px,1.4vw,18px);background:var(--card)}
@@ -227,10 +262,13 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
    <p class="ko">아티스트·크리에이터 인터뷰 팟캐스트<span class="en">Conversations with artists and creators.</span></p>
   </div>
  </div>
- <div class="mo" id="mo"><div class="mo-stick"><div class="mo-track" id="mo-track"></div></div></div>
+ <div class="mo"><div class="mo-title">The<br>conversations.<span class="ko">카메라 앞, 소파 위에서 나눈 이야기들</span></div><div class="mo-grid" id="mo-grid"></div></div>
  <div id="talk-quotes"></div>
- <div class="eps"><h2>Episodes</h2><div class="grid9" id="talk-grid"></div>
-  <a class="more" href="https://www.youtube.com/playlist?list=PLOoG-sWxO1Gc">유튜브에서 전체 보기 →</a></div>
+ <div class="qrow-h"><h2>More words</h2></div>
+ <div class="rail" id="q-more"></div>
+ <div class="rail-h"><h2>Episodes</h2><div class="arrows" data-for="r-eps"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
+ <div class="rail" id="r-eps"></div>
+ <div style="padding:0 max(5vw,16px)"><a class="more" href="https://www.youtube.com/playlist?list=PLOoG-sWxO1Gc">유튜브에서 전체 보기 →</a></div>
  <div class="rail-h"><h2>Shorts</h2><div class="arrows" data-for="r-talk"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
  <div class="rail" id="r-talk"></div>
 <div style="height:clamp(56px,8vw,112px)"></div>
@@ -246,9 +284,14 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
  </div>
  <div class="feat">
   <div class="circ" data-grow><img src="img/p102.jpg" alt="OTHERS 스튜디오 원형 조명 앞의 DJ" loading="lazy"></div>
-  <div id="mix-feat"></div>
+  <div>
+   <h3>OTHERS mix</h3>
+   <p class="ko">원형 창이 있는 글라스 부스에서 국내외 DJ의 1시간 풀셋을 담아요. talk와 격주로 새 셋이 공개돼요.</p>
+   <p>Local and international DJs, one full hour each, played in our glass booth with the round window.</p>
+  </div>
  </div>
- <div class="sets" id="mix-sets"></div>
+ <div class="rail-h"><h2>Sets</h2></div>
+ <div class="sets" id="mix-sets" style="padding-top:0"></div>
  <div class="rail-h"><h2>Shorts</h2><div class="arrows" data-for="r-mix"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
  <div class="rail" id="r-mix"></div>
  <div style="height:clamp(56px,8vw,112px)"></div>
@@ -297,34 +340,38 @@ let D;
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{});
 
 function tv(g,label){return `<button class="tv" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}">${im(g.ep)}<span class="shade"></span><span class="cap"><b>${nm(g)}</b><span class="pbtn">${esc(label)}</span></span></button>`}
+function seriesShorts(series){
+ const list=D.shorts.filter(s=>s.series===series),order=[];
+ for(const s of list)if(!order.includes(s.guest))order.push(s.guest);
+ return order.flatMap(k=>list.filter(s=>s.guest===k));
+}
 function rail(series){
- const list=D.shorts.filter(s=>s.series===series);
+ const list=seriesShorts(series);
  const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
- return list.map((s,i)=>{const g=G[s.guest]||{en:''};
-  return `<a class="sh type" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><span class="big2">${esc(g.ko||g.en)}</span><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="play"></span><span class="t" style="text-shadow:0 1px 10px rgba(0,0,0,.5)">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`}).join('');
+ const groups=[];list.forEach((s,i)=>{const last=groups[groups.length-1];if(last&&last.k===s.guest)last.items.push([s,i]);else groups.push({k:s.guest,items:[[s,i]]})});
+ return groups.map(gr=>{const g=G[gr.k]||{en:''};
+  return `<div class="grp">${gr.items.map(([s,i],j)=>`<a class="sh type" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="shade"></span>${j===0?`<span class="gname">${esc(g.ko||g.en)}<small>${gr.items.length} shorts</small></span>`:''}<span class="play"></span><span class="t">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`).join('')}</div>`}).join('');
 }
 function render(){
  const talk=D.guests.filter(g=>g.series==='talk'),mix=D.guests.filter(g=>g.series==='mix');
  renderMoments();
- const qs=talk.filter(g=>g.quote).slice(0,6);
+ const all=talk.filter(g=>g.quote),qs=all.slice(0,3),rest=all.slice(3);
+ const mk=t=>`<span class="mk">“</span>${esc(t)}<span class="mk">”</span>`;
+ $('#q-more').innerHTML=rest.map(g=>`<button class="qc" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}">${g.photo?`<img src="${esc(g.photo)}" alt="" loading="lazy">`:''}<p class="ko">${mk(g.quote)}</p><span>${g.quoteBy?esc(g.quoteBy)+' · '+esc(g.en):esc(g.en)}</span></button>`).join('');
  $('#talk-quotes').innerHTML=qs.map(g=>g.photo?
   `<div class="quote wph"><div class="bgp"><img src="${esc(g.photo)}" alt="" loading="lazy"></div><div class="in"><p class="q ko" data-q>${esc(g.quote)}</p><div class="who">${g.quoteBy?esc(g.quoteBy)+' · '+esc(g.en):nm(g)}</div></div></div>`:
   `<div class="quote"><div class="in" style="padding:0"><p class="q ko" data-q>${esc(g.quote)}</p><div class="who">${g.quoteBy?esc(g.quoteBy)+' · ':''}${nm(g)}</div></div></div>`).join('');
  $('#r-talk').innerHTML=rail('talk');$('#r-mix').innerHTML=rail('mix');
- $('#talk-grid').innerHTML=talk.slice(0,8).map(g=>`<button class="cell" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}"><span class="sq"><img src="${thumb(g.ep,'maxresdefault')}" data-next="${thumb(g.ep,'hqdefault')}" data-photo="${esc(g.photo||'')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy"></span><span class="nm">${esc(g.en)}${g.ko?`<span class="ko">${esc(g.ko)}</span>`:''}${g.date?`<small>${esc(g.date.slice(5).replace('-','.'))}</small>`:''}</span></button>`).join('')+`<a class="cell next" href="https://www.instagram.com/othersxothers/"><span class="sq">Next →</span><span class="nm">다음 이야기<small>@othersxothers</small></span></a>`;
- const f=mix[0];
- $('#mix-feat').innerHTML=`<h3>${esc(f.en)}</h3><p>OTHERS mix · Full set</p><button class="more" style="border:0;font:inherit;font-weight:700;cursor:pointer" data-ep="${esc(f.ep)}" data-t="${esc(f.en)}">풀셋 보기 →</button>`;
+ $('#r-eps').innerHTML=talk.map(g=>`<button class="epc" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}"><span class="th16"><img src="${thumb(g.ep,'maxresdefault')}" data-next="${thumb(g.ep,'hqdefault')}" data-photo="${esc(g.photo||'')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy"><span class="play"></span></span><span class="nm">${esc(g.en)}${g.ko?` <span class="ko">${esc(g.ko)}</span>`:''}${g.date?`<small>${esc(g.date.replace(/-/g,'.'))}</small>`:''}</span></button>`).join('')+`<a class="epc next" href="https://www.instagram.com/othersxothers/"><span class="th16"><span>Next <i>→</i></span></span><span class="nm">다음 이야기<small>@othersxothers</small></span></a>`;
  $('#mix-sets').innerHTML=mix.map(g=>tv(g,'Play')).join('');
  splitQuotes();
 }
 function renderMoments(){
  const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
- $('#mo-track').innerHTML=`<div class="mo-title">The<br>conversations.<span class="ko">카메라 앞, 소파 위에서 나눈 이야기들</span></div>`+(D.moments||[]).map(m=>{const g=G[m.guest];return `<figure class="mo-card"><img src="${esc(m.img)}" alt="" loading="lazy"><figcaption>${g?nm(g):'OTHERS talk'}</figcaption></figure>`}).join('');
- sizeMo();frame();
+ const el=$('#mo-grid');
+ el.innerHTML=(D.moments||[]).slice(0,9).map(m=>{const g=G[m.guest];return g?`<button data-ep="${esc(g.ep)}" data-t="${esc(g.en)}" aria-label="${esc(g.en)} 에피소드 보기"><img src="${esc(m.img)}" alt="" loading="lazy"><b>${nm(g)}</b></button>`:`<button tabindex="-1" style="cursor:default"><img src="${esc(m.img)}" alt="" loading="lazy"></button>`}).join('');
+ io.observe(el);
 }
-const mo=$('#mo'),mt=$('#mo-track');
-function sizeMo(){const extra=Math.max(0,mt.scrollWidth-innerWidth);mo.style.setProperty('--mh',(innerHeight+extra)+'px')}
-addEventListener('resize',sizeMo);
 // quotes rise word by word
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}},{threshold:.35});
 function splitQuotes(){for(const q of document.querySelectorAll('[data-q]')){const ws=q.textContent.trim().split(/\s+/);q.innerHTML=ws.map((w,i)=>`<span class="w"><span style="transition-delay:${i*45}ms">${i===0?'<span class="mk">“</span>':''}${esc(w)}${i===ws.length-1?'<span class="mk">”</span>':''}</span></span>`).join(' ');io.observe(q)}}
@@ -337,7 +384,7 @@ $('#ovx').addEventListener('click',closeOv);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeOv()});
 function playEp(id,t){openOv(`<div class="wide"><div><div class="frame"><iframe src="${embed(id)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(t)}"></iframe></div><div class="meta2"><span>${esc(t)}</span><a href="${yt(id)}">YouTube에서 보기</a></div></div></div>`)}
 function playFeed(series,start){
- const list=D.shorts.filter(s=>s.series===series);const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
+ const list=seriesShorts(series);const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
  openOv(`<div class="feed" id="feed" style="--c:var(--${series})">${list.map((s,i)=>`<div class="slide" data-i="${i}" data-id="${esc(s.id)}"><div class="vbox"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt=""></div><div class="lab">${esc(s.title)}<small>${esc((G[s.guest]||{}).en||'')}</small><a href="${yt(s.id,1)}">YouTube에서 보기</a></div></div>`).join('')}</div><div class="hint" id="hint">위로 넘겨 다음 영상</div>`);
  const feed=$('#feed');feed.children[start].scrollIntoView({behavior:'instant'});
  setTimeout(()=>$('#hint')?.classList.add('gone'),10);
@@ -347,6 +394,7 @@ function playFeed(series,start){
 }
 document.addEventListener('click',e=>{
  const ep=e.target.closest('[data-ep]');if(ep){e.preventDefault();playEp(ep.dataset.ep,ep.dataset.t);return}
+ const gp=e.target.closest('.grp');if(gp&&!gp.classList.contains('open')&&!matchMedia('(hover:hover)').matches&&gp.children.length>1){e.preventDefault();document.querySelectorAll('.grp.open').forEach(x=>x.classList.remove('open'));gp.classList.add('open');return}
  const sh=e.target.closest('[data-feed]');if(sh){e.preventDefault();playFeed(sh.dataset.feed,+sh.dataset.i)}
 });
 
@@ -361,7 +409,6 @@ function frame(){
  hs.style.setProperty('--ci',(34*(1-e)).toFixed(2)+'%');hs.style.setProperty('--cr',(28*(1-e)).toFixed(1)+'px');
  hs.style.setProperty('--ps',(1.25-.25*e).toFixed(3));hs.style.setProperty('--hs',(1-.32*e).toFixed(3));
  hs.style.setProperty('--sy',(40*(1-clamp(p*2-1))).toFixed(1)+'px');hs.style.setProperty('--sv',p>.5?'visible':'hidden');
-{const b=mo.getBoundingClientRect();const extra=Math.max(0,mt.scrollWidth-innerWidth);const t=clamp(-b.top/Math.max(1,b.height-vh));mt.style.setProperty('--mx',(-t*extra).toFixed(1)+'px')}
  if(!reduce){
   for(const s of slides){const b=s.getBoundingClientRect();const t=clamp((vh-b.top)/(vh+b.height));s.style.setProperty('--bx',(-t*18).toFixed(2)+'vw')}
   for(const g of grows){const b=g.getBoundingClientRect();const t=clamp((vh-b.top)/(vh*.8));g.style.setProperty('--fs',(.78+.22*t).toFixed(3))}
