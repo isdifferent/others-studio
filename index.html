@@ -154,7 +154,7 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
 .qc span{position:relative;margin-top:16px;font-weight:700;font-size:16px;color:var(--c)}
 .qc:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 /* episodes rail */
-.epc{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:clamp(300px,46vw,680px);scroll-snap-align:start}
+.epc{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;flex-direction:column;justify-content:flex-start;align-self:flex-start;width:clamp(300px,46vw,680px);scroll-snap-align:start}
 .epc .th16{display:block;position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--card)}
 .epc .th16 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
 .epc:hover .th16 img{transform:scale(1.04)}
@@ -172,7 +172,7 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
 .grp .sh:first-of-type{z-index:3;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
 .grp .sh~.sh{width:0;margin-left:0}
 /* stacked layers behind the cover (real thumbnails of the next shorts) */
-.grp .ly{position:absolute;top:0;left:0;width:var(--w);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#222;transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.1,1),visibility 0s;pointer-events:none}
+.grp .ly{position:absolute;top:0;left:0;width:var(--w);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#222;transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.1,1),visibility 0s;cursor:pointer}
 .grp .ly img{width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
 .grp .ly1{z-index:2;transform:translate3d(10px,0,-40px)}
 .grp .ly2{z-index:1;transform:translate3d(20px,0,-80px)}
@@ -183,8 +183,12 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
  .grp:not(.is-open):hover .ly2{transform:translate3d(84px,0,-180px) rotateY(14deg)}
  .grp:not(.is-open):hover .cnt{visibility:visible}
 }
+.grp.peek:not(.is-open) .sh:first-of-type{transform:rotateY(14deg) scale(.98)}
+.grp.peek:not(.is-open) .ly1{transform:translate3d(46px,0,-90px) rotateY(14deg)}
+.grp.peek:not(.is-open) .ly2{transform:translate3d(84px,0,-180px) rotateY(14deg)}
+.grp.peek .cnt{visibility:visible}
+.grp:not(.is-open) .ly:hover{filter:brightness(1.4)}
 .grp:not(.is-open):focus-within .cnt{visibility:visible}
-@media(hover:none){.grp:not(.is-open) .cnt{visibility:visible}}
 /* opened: the layers unfold one by one like pages turning flat */
 .grp.is-open .ly{visibility:hidden}
 .grp.is-open .sh~.sh{width:var(--w);margin-left:12px;animation:unfold .8s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--k)*70ms)}
@@ -281,7 +285,7 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
    <p class="ko">아티스트·크리에이터 인터뷰 팟캐스트<span class="en">Conversations with artists and creators.</span></p>
   </div>
  </div>
- <div class="mo" id="mo"><div class="mo-stage" id="mo-stage"><div class="mo-title">The<br>conversations.<span class="ko">카메라 앞, 소파 위에서 나눈 이야기들</span></div></div></div>
+ <div class="mo" id="mo"><div class="mo-stage" id="mo-stage"></div></div>
  <div id="talk-quotes"></div>
  <div class="rail-h"><h2>Episodes</h2><div class="arrows" data-for="r-eps"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
  <div class="rail" id="r-eps"></div>
@@ -296,8 +300,12 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
   <div class="big" data-slide>mix.</div>
   <div class="meta">
    <span class="sl logo" style="--m:url(logo/mix.svg)" role="img" aria-label="OTHERS mix"></span>
-   <p class="ko">DJ들의 풀셋 믹스 영상<span class="en">One-hour sets, recorded at OTHERS studio.</span></p>
+   <p class="ko">당신의 공간을 감각적으로 만들어줄 다양한 믹스<span class="en">Mixes that set the mood of your space.</span></p>
   </div>
+ </div>
+ <div class="feat">
+  <div class="circ" data-grow><img src="img/p102.jpg" alt="OTHERS 스튜디오 원형 창 앞의 DJ" loading="lazy"></div>
+  <div><h3>OTHERS mix</h3><p>IS DIFFERENT STUDIO 3F</p></div>
  </div>
  <div class="rail-h"><h2>Sets</h2></div>
  <div class="sets" id="mix-sets" style="padding-top:0"></div>
@@ -360,7 +368,7 @@ function rail(series){
  const groups=[];list.forEach((s,i)=>{const last=groups[groups.length-1];if(last&&last.k===s.guest)last.items.push([s,i]);else groups.push({k:s.guest,items:[[s,i]]})});
  return groups.map(gr=>{const g=G[gr.k]||{en:''};
   const n=gr.items.length,ly=k=>gr.items[k]?`<span class="ly ly${k}"><img src="${thumb(gr.items[k][0].id,'oar2')}" onerror="this.remove()" alt="" loading="lazy"></span>`:'';
-  return `<div class="grp" data-n="${n}">${ly(2)}${ly(1)}${gr.items.map(([s,i],j)=>`<a class="sh type" style="--k:${j}" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="shade"></span>${j===0?`<span class="gname">${esc(g.ko||g.en)}<small>${n} shorts</small></span>`:''}<span class="play"></span><span class="t">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`).join('')}<span class="cnt">${n}편 · 눌러서 펼치기</span></div>`}).join('');
+  return `<div class="grp" data-n="${n}">${ly(2)}${ly(1)}${gr.items.map(([s,i],j)=>`<a class="sh type" style="--k:${j}" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="shade"></span>${j===0?`<span class="gname">${esc(g.ko||g.en)}<small>${n} shorts</small></span>`:''}<span class="play"></span><span class="t">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`).join('')}<span class="cnt">${n}편</span></div>`}).join('');
 }
 function render(){
  const talk=D.guests.filter(g=>g.series==='talk'),mix=D.guests.filter(g=>g.series==='mix');
@@ -424,7 +432,7 @@ function playFeed(series,start){
 }
 document.addEventListener('click',e=>{
  const ep=e.target.closest('[data-ep]');if(ep){e.preventDefault();playEp(ep.dataset.ep,ep.dataset.t);return}
- const gp=e.target.closest('.grp');if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');return}
+ const gp=e.target.closest('.grp');if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1&&(e.target.closest('.ly')||(!matchMedia('(hover:hover)').matches&&!gp.classList.contains('peek')))){if(!e.target.closest('.ly')){e.preventDefault();document.querySelectorAll('.grp.peek').forEach(x=>x.classList.remove('peek'));gp.classList.add('peek');return}gp.classList.remove('peek');e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');return}
  const sh=e.target.closest('[data-feed]');if(sh){e.preventDefault();playFeed(sh.dataset.feed,+sh.dataset.i)}
 });
 
