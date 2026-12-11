@@ -44,6 +44,8 @@ nav a.s.on{background:var(--c);color:#000}
 .hero h1 span:last-child{margin-top:.16em}
 .hero .sub{position:absolute;bottom:max(7vh,40px);left:0;right:0;text-align:center;font-size:clamp(18px,2.2vw,24px);font-weight:600;padding:0 6vw;transform:translateY(var(--sy,40px));visibility:var(--sv,hidden)}
 .hero .sub .ko{display:block;margin-top:6px}
+.hero .sub .en{display:block;white-space:nowrap}
+@media(max-width:700px){.hero .sub{padding:0 4vw;font-size:min(18px,4.1vw)}}
 .cue{position:absolute;bottom:22px;left:50%;width:2px;height:36px;background:#fff;transform:translateX(-50%);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:translate(-50%,0) scaleY(.4)}50%{transform:translate(-50%,8px) scaleY(1)}}
 
@@ -386,7 +388,7 @@ nav a.s.on{background:color-mix(in srgb,var(--c) 62%,transparent);color:#000;-we
  <div class="stick">
   <div class="ph"><img src="img/hero2.jpg" alt="OTHERS 스튜디오"></div>
   <h1><span>What's</span><span>your</span><span>OTHERS?</span></h1>
-  <div class="sub">Every artist has something only they carry.<span class="ko">당신만의 OTHERS는 무엇인가요?</span></div>
+  <div class="sub"><span class="en">Every artist has something only they carry.</span><span class="ko">당신만의 OTHERS는 무엇인가요?</span></div>
   <div class="cue" aria-hidden="true"></div>
  </div>
 </section>
