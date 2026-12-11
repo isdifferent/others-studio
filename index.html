@@ -363,7 +363,7 @@ nav a.s.on{background:color-mix(in srgb,var(--c) 62%,transparent);color:#000;-we
 .needle{pointer-events:none;right:-3%;width:13%;height:3px;background:linear-gradient(90deg,var(--c),rgba(255,255,255,.95))}
 @media (max-width:700px),(hover:none){.hint2{display:none}}
 /* opened stack: cards overlap like a hand; the picked one rises to the front, tap it again to play */
-.grp.is-open .sh{position:relative;z-index:calc(40 - var(--k));transition:transform .45s cubic-bezier(.2,.7,.1,1),box-shadow .45s}
+.grp.is-open .sh{position:relative;z-index:calc(40 - var(--k));transition:transform .75s cubic-bezier(.22,1,.36,1),box-shadow .75s cubic-bezier(.22,1,.36,1)}
 .grp.is-open .sh~.sh{margin-left:calc(var(--w) * -.52)!important}
 .grp.is-open .sh.front{z-index:60;transform:translateY(-18px) scale(1.04)!important;box-shadow:0 40px 70px -10px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.4)!important}
 .grp.is-open .sh:not(.front) .play{opacity:0;transition:opacity .2s}
