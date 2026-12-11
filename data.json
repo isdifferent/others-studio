@@ -9,11 +9,11 @@
    "ep": "xn9caOo0NjE",
    "teaser": "hMbh_EMYuIc",
    "date": "2026-12-10",
-   "photo": "img/p122.jpg",
    "match": [
     "BewhY",
     "비와이"
-   ]
+   ],
+   "photo": "img/m/m_bewhy.jpg"
   },
   {
    "key": "wonologue",
@@ -30,7 +30,8 @@
     "원의독백",
     "원의 독백",
     "유규선"
-   ]
+   ],
+   "photo": "img/m/q_won.jpg"
   },
   {
    "key": "kwontwins",
@@ -39,12 +40,12 @@
    "ko": "권트윈스",
    "ep": "j-FOZ757GE8",
    "teaser": "VAFoeZlxJF0",
-   "photo": "img/p36.jpg",
-   "quote": "어차피 시간은 지나가니까 해야 할 것만 이겨내고 버텨내면 또 좋은 순간들이 오더라고요.",
+   "quote": "버텨내면 또 좋은 순간들이 오더라고요.",
    "match": [
     "KWON TWINS",
     "권트윈스"
-   ]
+   ],
+   "photo": "img/m/q_kwon.jpg"
   },
   {
    "key": "kino",
@@ -54,11 +55,12 @@
    "ep": "FDIcabcKe-Y",
    "teaser": "d-dPKSKzx1I",
    "date": "2026-10-29",
-   "quote": "특이한 음악을 하려고 하는 것보다 얼마나 내 자신을 음악으로서 잘 표현할 수 있는지가 이제는 무기가 될 것 같아요.",
+   "quote": "얼마나 내 자신을 음악으로서 잘 표현할 수 있는지가 이제는 무기가 될 것 같아요.",
    "match": [
     "KINO",
     "키노"
-   ]
+   ],
+   "photo": "img/m/q_kino.jpg"
   },
   {
    "key": "yoohyunjoon",
@@ -72,7 +74,8 @@
    "match": [
     "유현준",
     "Hyunjoon"
-   ]
+   ],
+   "photo": "img/m/m_yoo.jpg"
   },
   {
    "key": "bignaughty",
@@ -82,11 +85,12 @@
    "ep": "cnLtMt30T_A",
    "teaser": "dg751ETRnKY",
    "date": "2026-10-17",
-   "quote": "한 가지 선택을 하는 순간 다른 선택을 했을 때의 삶은 살 수 없게 되잖아요. 그렇기 때문에 지금 내가 선택한 게 더 가치 있어진다고 생각하게 된 것 같아요.",
+   "quote": "지금 내가 선택한 게 더 가치 있어진다고 생각하게 된 것 같아요.",
    "match": [
     "BIG Naughty",
     "빅나티"
-   ]
+   ],
+   "photo": "img/m/q_big.jpg"
   },
   {
    "key": "ion",
@@ -100,7 +104,8 @@
    "match": [
     "IÖN",
     "아이온"
-   ]
+   ],
+   "photo": "img/m/q_ion.jpg"
   },
   {
    "key": "nafla",
@@ -122,11 +127,11 @@
    "en": "RODRI",
    "ep": "34GWhVHs4iM",
    "teaser": "WFyfTaZB1Zc",
-   "photo": "img/p102.jpg",
    "match": [
     "RODRI",
     "Rodri"
-   ]
+   ],
+   "photo": "img/p102.jpg"
   },
   {
    "key": "fuzz",
@@ -444,6 +449,44 @@
    "title": "Nice and easy groove",
    "guest": "brysonhill",
    "series": "mix"
+  }
+ ],
+ "moments": [
+  {
+   "img": "img/m/m_bewhy.jpg",
+   "guest": "bewhy"
+  },
+  {
+   "img": "img/m/m_won.jpg",
+   "guest": "wonologue"
+  },
+  {
+   "img": "img/m/m_kwon.jpg",
+   "guest": "kwontwins"
+  },
+  {
+   "img": "img/m/m_card.jpg",
+   "guest": ""
+  },
+  {
+   "img": "img/m/m_kino.jpg",
+   "guest": "kino"
+  },
+  {
+   "img": "img/m/m_yoo.jpg",
+   "guest": "yoohyunjoon"
+  },
+  {
+   "img": "img/m/m_big.jpg",
+   "guest": "bignaughty"
+  },
+  {
+   "img": "img/m/m_ion.jpg",
+   "guest": "ion"
+  },
+  {
+   "img": "img/m/m_kwon2.jpg",
+   "guest": "kwontwins"
   }
  ]
 }

@@ -57,7 +57,8 @@ nav a.s.on{background:var(--c);color:#000}
 .quote{min-height:100vh;min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:12vh max(6vw,20px)}
 .quote.wph{padding:0}
 .quote .bgp{position:absolute;inset:0}
-.quote .bgp img{width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
+.quote .bgp img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) contrast(1.05)}
+.quote .bgp::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.55))}
 .quote .in{position:relative;max-width:1100px;margin:0 auto;padding:12vh max(6vw,20px)}
 .q{margin:0;font-size:clamp(30px,5.2vw,72px);line-height:1.18}
 .q .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
@@ -127,6 +128,32 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
 }
 
 
+/* moments: vertical scroll moves photos sideways */
+.mo{position:relative;height:var(--mh,400vh)}
+.mo-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.mo-track{display:flex;gap:clamp(12px,2vw,28px);padding:0 max(5vw,16px);align-items:center;transform:translateX(var(--mx,0));will-change:transform}
+.mo-title{flex:none;width:clamp(260px,34vw,520px);font-weight:700;font-size:clamp(44px,6.4vw,104px);line-height:.92;letter-spacing:-.055em}
+.mo-title .ko{display:block;font-size:clamp(18px,1.9vw,24px);letter-spacing:-.04em;margin-top:22px;line-height:1.4}
+.mo-card{flex:none;margin:0;width:clamp(280px,58vw,900px)}
+.mo-card:nth-child(3n){width:clamp(240px,34vw,520px)}
+.mo-card img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px}
+.mo-card:nth-child(3n) img{aspect-ratio:4/5}
+.mo-card figcaption{margin-top:14px;font-weight:700;font-size:clamp(17px,1.6vw,20px)}
+.mo-card figcaption .ko{font-size:.85em}
+@media(max-width:700px){.mo-card{width:84vw}.mo-card:nth-child(3n){width:64vw}.mo-title{width:78vw}}
+/* episode grid */
+.grid9{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1vw,14px);margin-top:28px}
+.cell{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;position:relative}
+.cell .sq{display:block;position:relative;aspect-ratio:1;overflow:hidden;border-radius:clamp(8px,1.4vw,18px);background:var(--card)}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.cell:hover img{transform:scale(1.05)}
+.cell .nm{display:block;margin-top:10px;font-weight:700;font-size:clamp(14px,1.7vw,22px);line-height:1.2;letter-spacing:-.02em}
+.cell .nm .ko{display:block;font-size:.8em;font-weight:700}
+.cell .nm small{display:block;font-size:13px;color:var(--c);margin-top:3px}
+.cell:focus-visible .sq{outline:3px solid var(--c);outline-offset:3px}
+.cell.next .sq{background:var(--c);color:#000;display:grid;place-items:center;font-weight:800;font-size:clamp(22px,4vw,56px);letter-spacing:-.05em}
+/* quote marks */
+.q .mk{color:var(--c)}
 /* latest feature */
 .latest{padding:clamp(56px,8vw,112px) max(5vw,16px) 0}
 .latest h2{margin:0 0 20px;font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.045em;font-weight:700}
@@ -200,12 +227,13 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
    <p class="ko">아티스트·크리에이터 인터뷰 팟캐스트<span class="en">Conversations with artists and creators.</span></p>
   </div>
  </div>
- <div class="latest"><h2>Latest</h2><div id="talk-latest"></div></div>
+ <div class="mo" id="mo"><div class="mo-stick"><div class="mo-track" id="mo-track"></div></div></div>
  <div id="talk-quotes"></div>
+ <div class="eps"><h2>Episodes</h2><div class="grid9" id="talk-grid"></div>
+  <a class="more" href="https://www.youtube.com/playlist?list=PLOoG-sWxO1Gc">유튜브에서 전체 보기 →</a></div>
  <div class="rail-h"><h2>Shorts</h2><div class="arrows" data-for="r-talk"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
  <div class="rail" id="r-talk"></div>
- <div class="eps"><h2>Episodes</h2><ol id="talk-eps"></ol>
-  <a class="more" href="https://www.youtube.com/playlist?list=PLOoG-sWxO1Gc">유튜브에서 전체 보기 →</a></div>
+<div style="height:clamp(56px,8vw,112px)"></div>
 </section>
 
 <section id="mix" style="--c:var(--mix)">
@@ -262,7 +290,7 @@ const yt=(id,short)=>short?`https://youtube.com/shorts/${encodeURIComponent(id)}
 const embed=id=>`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
 const nm=g=>g.ko?`${esc(g.en)} <span class="ko">(${esc(g.ko)})</span>`:esc(g.en);
 // image fallback chain: maxres -> hq -> hide (type card shows through)
-window.thumbFail=img=>{const n=img.dataset.next;if(n){img.dataset.next='';img.src=n}else img.remove()};
+window.thumbFail=img=>{const n=img.dataset.next,p=img.dataset.photo;if(n){img.dataset.next='';img.src=n}else if(p){img.dataset.photo='';img.removeAttribute('onload');img.src=p}else img.remove()};
 const im=(id,cls='')=>`<img ${cls} src="${thumb(id,'maxresdefault')}" data-next="${thumb(id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy">`;
 
 let D;
@@ -277,21 +305,29 @@ function rail(series){
 }
 function render(){
  const talk=D.guests.filter(g=>g.series==='talk'),mix=D.guests.filter(g=>g.series==='mix');
- $('#talk-latest').innerHTML=tv(talk[0],'본편 보기');
- const qs=talk.filter(g=>g.quote).slice(0,4);
+ renderMoments();
+ const qs=talk.filter(g=>g.quote).slice(0,6);
  $('#talk-quotes').innerHTML=qs.map(g=>g.photo?
-  `<div class="quote wph"><div class="bgp"><img src="${esc(g.photo)}" alt="" loading="lazy"></div><div class="in"><p class="q ko" data-q>${esc(g.quote)}</p><div class="who">${esc(g.quoteBy||'')} ${nm(g)}</div></div></div>`:
+  `<div class="quote wph"><div class="bgp"><img src="${esc(g.photo)}" alt="" loading="lazy"></div><div class="in"><p class="q ko" data-q>${esc(g.quote)}</p><div class="who">${g.quoteBy?esc(g.quoteBy)+' · '+esc(g.en):nm(g)}</div></div></div>`:
   `<div class="quote"><div class="in" style="padding:0"><p class="q ko" data-q>${esc(g.quote)}</p><div class="who">${g.quoteBy?esc(g.quoteBy)+' · ':''}${nm(g)}</div></div></div>`).join('');
  $('#r-talk').innerHTML=rail('talk');$('#r-mix').innerHTML=rail('mix');
- $('#talk-eps').innerHTML=talk.map(g=>`<li><button data-ep="${esc(g.ep)}" data-t="${esc(g.en)}"><span class="n">${nm(g)}${g.date?`<small>${esc(g.date.slice(5).replace('-','.'))}</small>`:''}</span><span class="th">${im(g.ep)}</span></button></li>`).join('');
+ $('#talk-grid').innerHTML=talk.slice(0,8).map(g=>`<button class="cell" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}"><span class="sq"><img src="${thumb(g.ep,'maxresdefault')}" data-next="${thumb(g.ep,'hqdefault')}" data-photo="${esc(g.photo||'')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy"></span><span class="nm">${esc(g.en)}${g.ko?`<span class="ko">${esc(g.ko)}</span>`:''}${g.date?`<small>${esc(g.date.slice(5).replace('-','.'))}</small>`:''}</span></button>`).join('')+`<a class="cell next" href="https://www.instagram.com/othersxothers/"><span class="sq">Next →</span><span class="nm">다음 이야기<small>@othersxothers</small></span></a>`;
  const f=mix[0];
  $('#mix-feat').innerHTML=`<h3>${esc(f.en)}</h3><p>OTHERS mix · Full set</p><button class="more" style="border:0;font:inherit;font-weight:700;cursor:pointer" data-ep="${esc(f.ep)}" data-t="${esc(f.en)}">풀셋 보기 →</button>`;
  $('#mix-sets').innerHTML=mix.map(g=>tv(g,'Play')).join('');
  splitQuotes();
 }
+function renderMoments(){
+ const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
+ $('#mo-track').innerHTML=`<div class="mo-title">The<br>conversations.<span class="ko">카메라 앞, 소파 위에서 나눈 이야기들</span></div>`+(D.moments||[]).map(m=>{const g=G[m.guest];return `<figure class="mo-card"><img src="${esc(m.img)}" alt="" loading="lazy"><figcaption>${g?nm(g):'OTHERS talk'}</figcaption></figure>`}).join('');
+ sizeMo();frame();
+}
+const mo=$('#mo'),mt=$('#mo-track');
+function sizeMo(){const extra=Math.max(0,mt.scrollWidth-innerWidth);mo.style.setProperty('--mh',(innerHeight+extra)+'px')}
+addEventListener('resize',sizeMo);
 // quotes rise word by word
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}},{threshold:.35});
-function splitQuotes(){for(const q of document.querySelectorAll('[data-q]')){q.innerHTML=q.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="transition-delay:${i*45}ms">${esc(w)}</span></span>`).join(' ');io.observe(q)}}
+function splitQuotes(){for(const q of document.querySelectorAll('[data-q]')){const ws=q.textContent.trim().split(/\s+/);q.innerHTML=ws.map((w,i)=>`<span class="w"><span style="transition-delay:${i*45}ms">${i===0?'<span class="mk">“</span>':''}${esc(w)}${i===ws.length-1?'<span class="mk">”</span>':''}</span></span>`).join(' ');io.observe(q)}}
 
 // player overlay
 const ov=$('#ov'),body=$('#ovbody');let lastFocus=null,feedObs=null;
@@ -325,6 +361,7 @@ function frame(){
  hs.style.setProperty('--ci',(34*(1-e)).toFixed(2)+'%');hs.style.setProperty('--cr',(28*(1-e)).toFixed(1)+'px');
  hs.style.setProperty('--ps',(1.25-.25*e).toFixed(3));hs.style.setProperty('--hs',(1-.32*e).toFixed(3));
  hs.style.setProperty('--sy',(40*(1-clamp(p*2-1))).toFixed(1)+'px');hs.style.setProperty('--sv',p>.5?'visible':'hidden');
+{const b=mo.getBoundingClientRect();const extra=Math.max(0,mt.scrollWidth-innerWidth);const t=clamp(-b.top/Math.max(1,b.height-vh));mt.style.setProperty('--mx',(-t*extra).toFixed(1)+'px')}
  if(!reduce){
   for(const s of slides){const b=s.getBoundingClientRect();const t=clamp((vh-b.top)/(vh+b.height));s.style.setProperty('--bx',(-t*18).toFixed(2)+'vw')}
   for(const g of grows){const b=g.getBoundingClientRect();const t=clamp((vh-b.top)/(vh*.8));g.style.setProperty('--fs',(.78+.22*t).toFixed(3))}
