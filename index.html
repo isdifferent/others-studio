@@ -102,6 +102,7 @@ nav a.s.on{background:var(--c);color:#000}
 .feat .circ img{width:100%;height:100%;object-fit:cover}
 .feat h3{margin:0;font-size:clamp(40px,6vw,88px);line-height:.95;letter-spacing:-.05em;font-weight:800}
 .feat h3.wm{font-weight:400;letter-spacing:-.04em}.feat h3.wm b{font-weight:600}
+.feat .flogo{width:100%;max-width:560px;aspect-ratio:4559/641;color:#fff}
 .feat .en1{margin-top:8px;font-size:clamp(16px,1.5vw,19px)}
 .feat p{font-size:clamp(18px,1.8vw,22px);font-weight:600;margin:18px 0 0}
 
@@ -181,9 +182,9 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
 .grp .ly2{z-index:1;transform:translate3d(20px,0,-80px)}
 .grp .cnt{position:absolute;z-index:4;left:18px;bottom:96px;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:#fff;color:#000;font-weight:700;font-size:15px;visibility:hidden;pointer-events:none}
 @media(hover:hover){
- .grp:not(.is-open):hover .sh:first-of-type{transform:rotateY(14deg) scale(.98)}
- .grp:not(.is-open):hover .ly1{transform:translate3d(46px,0,-90px) rotateY(14deg)}
- .grp:not(.is-open):hover .ly2{transform:translate3d(84px,0,-180px) rotateY(14deg)}
+ .grp:not(.is-open):not(.peek):hover .sh:first-of-type{transform:rotateY(6deg)}
+ .grp:not(.is-open):not(.peek):hover .ly1{transform:translate3d(18px,0,-50px) rotateY(6deg)}
+ .grp:not(.is-open):not(.peek):hover .ly2{transform:translate3d(34px,0,-100px) rotateY(6deg)}
  .grp:not(.is-open):hover .cnt{visibility:visible}
 }
 .grp.peek:not(.is-open) .sh:first-of-type{transform:rotateY(14deg) scale(.98)}
@@ -252,7 +253,7 @@ button.win{all:unset;box-sizing:border-box;cursor:pointer;position:relative;disp
 button.win:focus-visible .ring{outline:4px solid #fff;outline-offset:6px}
 /* mood question + answers */
 .mood{padding:clamp(96px,14vw,200px) max(5vw,16px) 0}
-.mood-q{margin:0;font-weight:600;font-size:clamp(44px,8vw,140px);line-height:1;letter-spacing:-.05em}
+.mood-q{margin:0;font-weight:600;font-size:6.2vw;line-height:1;letter-spacing:-.05em;white-space:nowrap}
 .mood-a{margin-top:clamp(48px,7vw,104px);display:flex;flex-direction:column;gap:clamp(20px,3vw,40px)}
 .ans{all:unset;cursor:pointer;display:block;max-width:100%}
 .ans:nth-child(even){align-self:flex-end;text-align:right}
@@ -264,7 +265,7 @@ button.win:focus-visible .ring{outline:4px solid #fff;outline-offset:6px}
 .ans:focus-visible b{outline:3px solid #fff;outline-offset:6px}
 /* overlay player *//* mood question + answers */
 .mood{padding:clamp(96px,14vw,200px) max(5vw,16px) 0}
-.mood-q{margin:0;font-weight:600;font-size:clamp(44px,8vw,140px);line-height:1;letter-spacing:-.05em}
+.mood-q{margin:0;font-weight:600;font-size:6.2vw;line-height:1;letter-spacing:-.05em;white-space:nowrap}
 .mood-a{margin-top:clamp(48px,7vw,104px);display:flex;flex-direction:column;gap:clamp(20px,3vw,40px)}
 .ans{all:unset;cursor:pointer;display:block;max-width:100%}
 .ans:nth-child(even){align-self:flex-end;text-align:right}
@@ -344,7 +345,7 @@ button.win:focus-visible .ring{outline:4px solid #fff;outline-offset:6px}
  </div>
  <div class="feat">
   <div class="circ" data-grow><img src="img/p102.jpg" alt="OTHERS 스튜디오 원형 창 앞의 DJ" loading="lazy"></div>
-  <div><h3 class="wm"><b>OTHERS</b> mix</h3><p class="ko">당신의 공간을 감각적으로 만들어줄 다양한 믹스</p><p class="en1">Mixes that set the mood of your space.</p></div>
+  <div><span class="logo flogo" style="--m:url(logo/mix.svg)" role="img" aria-label="OTHERS mix"></span><p class="ko">당신의 공간을 감각적으로 만들어줄 다양한 믹스</p><p class="en1">Mixes that set the mood of your space.</p></div>
  </div>
  <div class="mood"><p class="mood-q" data-q>What’s the mood of this mix?</p></div>
  <div class="sets" id="mix-sets" style="padding-top:clamp(40px,6vw,80px)"></div>
@@ -470,7 +471,7 @@ function playFeed(series,start){
 }
 document.addEventListener('click',e=>{
  const ep=e.target.closest('[data-ep]');if(ep){e.preventDefault();playEp(ep.dataset.ep,ep.dataset.t);return}
- const gp=e.target.closest('.grp');if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');return}
+ const gp=e.target.closest('.grp');if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();if(!gp.classList.contains('peek')){document.querySelectorAll('.grp.peek').forEach(x=>x.classList.remove('peek'));gp.classList.add('peek');return}gp.classList.remove('peek');document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');return}
  const sh=e.target.closest('[data-feed]');if(sh){e.preventDefault();playFeed(sh.dataset.feed,+sh.dataset.i)}
 });
 
