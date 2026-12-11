@@ -62,7 +62,7 @@ nav a.s.on{background:var(--c);color:#000}
 .quote .bgp img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) contrast(1.05)}
 .quote .bgp::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.55))}
 .quote .in{position:relative;max-width:1100px;margin:0 auto;padding:12vh max(6vw,20px)}
-@media (max-aspect-ratio:1/1){.quote.wph{min-height:0;display:block}.quote.wph .bgp{position:relative;aspect-ratio:16/9}.quote.wph .bgp img{filter:none}.quote.wph .bgp::after{display:none}.quote.wph .in{padding:28px max(6vw,20px) 88px}}
+@media (max-aspect-ratio:1/1){.quote.wph .bgp{inset:auto 0;top:50%;aspect-ratio:16/9;translate:0 -50%}}
 .q{margin:0;font-size:clamp(30px,5.2vw,72px);line-height:1.18}
 .q .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .q .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.7,.1,1)}
@@ -173,30 +173,23 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
 .epc.next .th16{display:grid;place-items:center;font-weight:800;font-size:clamp(34px,5vw,72px);letter-spacing:-.05em;border:2px solid var(--c);background:transparent}
 .epc.next .th16 i{font-style:normal;color:var(--c)}
 /* shorts grouped by guest */
-.grp{flex:none;display:flex;position:relative;scroll-snap-align:start;margin-right:40px;--w:clamp(200px,23vw,300px);perspective:1400px}
+.grp{flex:none;display:flex;position:relative;scroll-snap-align:start;margin-right:clamp(64px,8vw,120px);--w:clamp(200px,23vw,300px);perspective:1100px;perspective-origin:30% 40%}
 .grp .sh{width:var(--w);scroll-snap-align:none;transform-origin:left center}
-.grp .sh:first-of-type{z-index:3;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.grp .sh:first-of-type{z-index:3;transition:transform .7s cubic-bezier(.2,.7,.1,1),box-shadow .7s;box-shadow:0 30px 60px -10px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.08)}
 .grp .sh~.sh{width:0;margin-left:0}
 /* stacked layers behind the cover (real thumbnails of the next shorts) */
-.grp .ly{position:absolute;top:0;left:0;width:var(--w);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#222;transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.1,1),visibility 0s;cursor:pointer}
-.grp .ly img{width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
-.grp .ly1{z-index:2;transform:translate3d(10px,0,-40px)}
-.grp .ly2{z-index:1;transform:translate3d(20px,0,-80px)}
-.grp .cnt{position:absolute;z-index:4;left:18px;bottom:96px;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:#fff;color:#000;font-weight:700;font-size:15px;visibility:hidden;pointer-events:none}
+.grp .ly{position:absolute;top:0;left:0;width:var(--w);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#222;transform-origin:left center;transition:transform .7s cubic-bezier(.2,.7,.1,1),filter .4s,visibility 0s;cursor:pointer;box-shadow:0 24px 50px -8px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.1)}
+.grp .ly img{width:100%;height:100%;object-fit:cover}
+.grp .ly1{z-index:2;transform:translate3d(14px,-8px,-50px);filter:brightness(.6)}
+.grp .ly2{z-index:1;transform:translate3d(28px,-16px,-100px);filter:brightness(.4)}
+.grp .cnt{display:none}
 @media(hover:hover){
- .grp:not(.is-open):hover .sh:first-of-type{transform:rotateY(14deg) scale(.98)}
- .grp:not(.is-open):hover .ly1{transform:translate3d(46px,0,-90px) rotateY(14deg)}
- .grp:not(.is-open) .ly1:hover{transform:translate3d(62px,-18px,-40px) rotateY(8deg)}
- .grp:not(.is-open):hover .ly2{transform:translate3d(84px,0,-180px) rotateY(14deg)}
- .grp:not(.is-open) .ly2:hover{transform:translate3d(108px,-18px,-120px) rotateY(8deg)}
- .grp:not(.is-open):hover .cnt{visibility:visible}
+ .grp:not(.is-open):hover .sh:first-of-type{transform:rotateY(22deg) translateZ(20px)}
+ .grp:not(.is-open):hover .ly1{transform:translate3d(54px,-10px,-110px) rotateY(22deg)}
+ .grp:not(.is-open):hover .ly2{transform:translate3d(100px,-20px,-220px) rotateY(22deg)}
+ .grp:not(.is-open) .ly1:hover{transform:translate3d(54px,-44px,-110px) rotateY(22deg);filter:brightness(1)}
+ .grp:not(.is-open) .ly2:hover{transform:translate3d(100px,-54px,-220px) rotateY(22deg);filter:brightness(1)}
 }
-.grp.peek:not(.is-open) .sh:first-of-type{transform:rotateY(14deg) scale(.98)}
-.grp.peek:not(.is-open) .ly1{transform:translate3d(46px,0,-90px) rotateY(14deg)}
-.grp.peek:not(.is-open) .ly2{transform:translate3d(84px,0,-180px) rotateY(14deg)}
-.grp.peek .cnt{visibility:visible}
-.grp:not(.is-open) .ly:hover{filter:brightness(1.4)}
-.grp:not(.is-open):focus-within .cnt{visibility:visible}
 /* opened: the layers unfold one by one like pages turning flat */
 .grp.is-open .ly{visibility:hidden}
 .grp.is-open .sh~.sh{width:var(--w);margin-left:12px;animation:unfold .8s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--k)*70ms)}
