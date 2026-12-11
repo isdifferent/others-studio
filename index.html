@@ -356,6 +356,13 @@ nav a.s.on{background:color-mix(in srgb,var(--c) 62%,transparent);color:#000;-we
 .label{background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.5)}
 .label .logo{color:#fff}.label::after{display:none}
 .needle{pointer-events:none;right:-3%;width:13%;height:3px;background:linear-gradient(90deg,var(--c),rgba(255,255,255,.95))}
+@media (max-width:700px),(hover:none){.disc{touch-action:pan-y}.hint2{display:none}}
+/* opened stack: cards overlap like a hand; the picked one rises to the front, tap it again to play */
+.grp.is-open .sh{position:relative;z-index:calc(40 - var(--k));transition:transform .45s cubic-bezier(.2,.7,.1,1),box-shadow .45s}
+.grp.is-open .sh~.sh{margin-left:calc(var(--w) * -.52)!important}
+.grp.is-open .sh.front{z-index:60;transform:translateY(-18px) scale(1.04)!important;box-shadow:0 40px 70px -10px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.4)!important}
+.grp.is-open .sh:not(.front) .play{opacity:0;transition:opacity .2s}
+.grp.is-open .sh:not(.front) .t{opacity:0}
 </style>
 </head>
 <body>
@@ -534,6 +541,7 @@ const unlockAC=()=>{const c=getAC();if(!c)return;const b=c.createBuffer(1,1,2205
 // soft glass "tick" when pressing any button
 function clickSnd(){const c=getAC();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(1300,t);o.frequency.exponentialRampToValueAtTime(700,t+.06);f.type='lowpass';f.frequency.value=3000;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(f).connect(g).connect(c.destination);o.start(t);o.stop(t+.1)}
 addEventListener('pointerdown',e=>{if(e.target.closest('button,.pbtn,.play,.links a,.more,nav a,.sh,.epc'))clickSnd()},{passive:true,capture:true});
+const FLAT=matchMedia('(max-width:700px),(hover:none)');
 function deck(){
  const list=seriesShorts('mix'),n=list.length;if(!n){$('#deck').remove();return}
  const rep=n<24?Math.ceil(28/n):1,m=n*rep,G=Object.fromEntries(D.guests.map(g=>[g.key,g])),step=360/m,disc=$('#disc'),sp=$('#spokes');
@@ -563,8 +571,8 @@ function deck(){
  set(0);
  let drag=null;
  const ang=e=>{const b=disc.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)*180/Math.PI};
- disc.addEventListener('pointerdown',e=>{audio();disc.setPointerCapture(e.pointerId);disc.classList.add('dragging');drag={a:ang(e),r:R,moved:0,last:ang(e),t:performance.now(),v:0,tgt:e.target.closest('.spk')}});
- disc.addEventListener('pointermove',e=>{if(!drag)return;const a=ang(e);let d=a-drag.last;if(d>180)d-=360;if(d<-180)d+=360;drag.last=a;const now=performance.now();drag.v=d/Math.max(1,now-drag.t);drag.t=now;drag.moved+=Math.abs(d);scratch(d);set(R+d)});
+ disc.addEventListener('pointerdown',e=>{audio();disc.setPointerCapture(e.pointerId);disc.classList.add('dragging');drag={a:ang(e),r:R,moved:0,last:ang(e),x:e.clientX,touch:e.pointerType!=='mouse',t:performance.now(),v:0,tgt:e.target.closest('.spk')}});
+ disc.addEventListener('pointermove',e=>{if(!drag)return;let d;if(drag.touch){d=(drag.x-e.clientX)*.45;drag.x=e.clientX}else{const a=ang(e);d=a-drag.last;if(d>180)d-=360;if(d<-180)d+=360;drag.last=a}const now=performance.now();drag.v=d/Math.max(1,now-drag.t);drag.t=now;drag.moved+=Math.abs(d);scratch(d);set(R+d)});
  const end=()=>{if(!drag)return;disc.classList.remove('dragging');const d=drag;drag=null;
   scratch(0);if(d.moved<4){if(d.tgt){const k=+d.tgt.dataset.k;if(k===cur)playFeed('mix',k%n);else snapTo(k)}return}
   let v=d.v*16,r=R;const spin=()=>{if(Math.abs(v)<.15){scratch(0);snapTo(idx(r));return}r+=v;v*=.94;scratch(v);set(r);requestAnimationFrame(spin)};spin()};
@@ -585,7 +593,8 @@ document.addEventListener('click',e=>{
  const ep=e.target.closest('[data-ep]');if(ep){e.preventDefault();playEp(ep.dataset.ep,ep.dataset.t);return}
  const fb=e.target.closest('.fold');if(fb){e.preventDefault();const g=fb.closest('.grp');g.classList.remove('is-open');g.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});return}
  const gp=e.target.closest('.grp');if(!gp)document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));
- if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');return}
+ if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');gp.querySelectorAll('.sh').forEach((x,j)=>x.classList.toggle('front',j===0));return}
+ if(gp&&gp.classList.contains('is-open')){const c=e.target.closest('.sh');if(c&&!c.classList.contains('front')){e.preventDefault();gp.querySelectorAll('.sh.front').forEach(x=>x.classList.remove('front'));c.classList.add('front');return}}
  const sh=e.target.closest('[data-feed]');if(sh){e.preventDefault();playFeed(sh.dataset.feed,+sh.dataset.i)}
 });
 
