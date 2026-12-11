@@ -40,6 +40,7 @@ nav a.s.on{background:var(--c);color:#000}
 .hero .ph img{width:100%;height:100%;object-fit:cover;transform:scale(var(--ps,1.25));filter:brightness(.55)}
 .hero h1{position:relative;margin:0;padding:0 5vw;font-weight:700;font-size:clamp(56px,13vw,200px);line-height:.92;letter-spacing:-.055em;text-align:center;transform:scale(var(--hs,1))}
 .hero h1 span{display:block}
+@media (max-aspect-ratio:1/1){.hero .ph{inset:auto 0;top:50%;aspect-ratio:16/9;translate:0 -50%}}
 .hero h1 span:last-child{margin-top:.16em}
 .hero .sub{position:absolute;bottom:max(7vh,40px);left:0;right:0;text-align:center;font-size:clamp(18px,2.2vw,24px);font-weight:600;padding:0 6vw;transform:translateY(var(--sy,40px));visibility:var(--sv,hidden)}
 .hero .sub .ko{display:block;margin-top:6px}
