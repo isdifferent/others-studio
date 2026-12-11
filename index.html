@@ -36,7 +36,7 @@ nav a.s.on{background:var(--c);color:#000}
 /* hero */
 .hero{height:230vh;position:relative}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
-.hero .ph{position:absolute;inset:0;clip-path:inset(var(--ci,34%) round var(--cr,28px))}
+.hero .ph{position:absolute;inset:0;clip-path:inset(var(--ci,50%) round var(--cr,28px))}
 .hero .ph img{width:100%;height:100%;object-fit:cover;transform:scale(var(--ps,1.25));filter:brightness(.55)}
 .hero h1{position:relative;margin:0;padding:0 5vw;font-weight:700;font-size:clamp(56px,13vw,200px);line-height:.92;letter-spacing:-.055em;text-align:center;transform:scale(var(--hs,1))}
 .hero h1 span{display:block}
@@ -483,7 +483,7 @@ let tick=false;
 function frame(){
  tick=false;const vh=innerHeight;const r=hero.getBoundingClientRect();
  const p=reduce?1:clamp(-r.top/(r.height-vh));const e=1-Math.pow(1-p,3);
- hs.style.setProperty('--ci',(34*(1-e)).toFixed(2)+'%');hs.style.setProperty('--cr',(28*(1-e)).toFixed(1)+'px');
+ hs.style.setProperty('--ci',(50*(1-e)).toFixed(2)+'%');hs.style.setProperty('--cr',(28*(1-e)).toFixed(1)+'px');
  hs.style.setProperty('--ps',(1.25-.25*e).toFixed(3));hs.style.setProperty('--hs',(1-.32*e).toFixed(3));
  hs.style.setProperty('--sy',(40*(1-clamp(p*2-1))).toFixed(1)+'px');hs.style.setProperty('--sv',p>.5?'visible':'hidden');
  moFrame(vh);
