@@ -195,6 +195,9 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
 .grp.is-open .sh~.sh{width:var(--w);margin-left:12px;animation:unfold .8s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--k)*70ms)}
 @keyframes unfold{from{transform:translateX(calc(-100% - 12px)) rotateY(-75deg) translateZ(-120px)}to{transform:none}}
 .grp.is-open{margin-right:22px}
+.grp .fold{display:none;flex:none;align-self:center;width:56px;height:56px;margin-left:18px;border-radius:50%;border:0;background:#fff;color:#000;font:600 22px/1 Geist,sans-serif;cursor:pointer;animation:fadein .5s .4s both}
+.grp.is-open .fold{display:grid;place-items:center}
+@keyframes fadein{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .grp:not(.is-open)[data-n="1"] .cnt,.grp[data-n="1"] .ly{display:none}
 .sh .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 30%,transparent 55%,rgba(0,0,0,.8))}
 .sh .gname{position:absolute;left:18px;right:64px;top:18px;font-weight:800;font-size:clamp(24px,2.4vw,30px);line-height:1;letter-spacing:-.045em}
@@ -293,6 +296,7 @@ button.win:focus-visible .ring{outline:4px solid #fff;outline-offset:6px}
 .slide .lab a{pointer-events:auto;display:inline-block;margin-top:8px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;font-weight:700;font-size:14px;background:#fff;color:#000;border-radius:16px;padding:6px 12px;pointer-events:none;transition:visibility 0s 2.5s}
 .hint.gone{visibility:hidden}
+@media(max-width:700px){.sets .tv{aspect-ratio:auto;overflow:visible;background:none;border-radius:0}.sets .tv img{position:relative;display:block;aspect-ratio:16/9;height:auto;border-radius:18px}.sets .tv .shade{display:none}.sets .tv .cap{position:static;flex-direction:row!important;align-items:center!important;margin:14px 0 18px}}
 @media(max-width:700px){.sets{grid-template-columns:minmax(0,1fr)}.eps .th{display:none}.tv .cap{flex-direction:column;align-items:start}}
 </style>
 </head>
@@ -404,7 +408,7 @@ function rail(series){
  const groups=[];list.forEach((s,i)=>{const last=groups[groups.length-1];if(last&&last.k===s.guest)last.items.push([s,i]);else groups.push({k:s.guest,items:[[s,i]]})});
  return groups.map(gr=>{const g=G[gr.k]||{en:''};
   const n=gr.items.length,ly=k=>gr.items[k]?`<span class="ly ly${k}"><img src="${thumb(gr.items[k][0].id,'oar2')}" onerror="this.remove()" alt="" loading="lazy"></span>`:'';
-  return `<div class="grp" data-n="${n}">${ly(2)}${ly(1)}${gr.items.map(([s,i],j)=>`<a class="sh type" style="--k:${j}" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="shade"></span>${j===0?(g.series==='mix'&&g.quote?`<span class="gname"><span class="mk">“</span>${esc(g.quote)}<span class="mk">”</span><small>${esc(g.en)}</small></span>`:`<span class="gname">${esc(g.ko||g.en)}${g.ko?`<small>${esc(g.en)}</small>`:''}</span>`):''}<span class="play"></span><span class="t">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`).join('')}</div>`}).join('');
+  return `<div class="grp" data-n="${n}">${ly(2)}${ly(1)}${gr.items.map(([s,i],j)=>`<a class="sh type" style="--k:${j}" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="shade"></span>${j===0?(g.series==='mix'&&g.quote?`<span class="gname"><span class="mk">“</span>${esc(g.quote)}<span class="mk">”</span><small>${esc(g.en)}</small></span>`:`<span class="gname">${esc(g.ko||g.en)}${g.ko?`<small>${esc(g.en)}</small>`:''}</span>`):''}<span class="play"></span><span class="t">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`).join('')}${n>1?'<button class="fold" aria-label="접기"><span>←</span></button>':''}</div>`}).join('');
 }
 function render(){
  const talk=D.guests.filter(g=>g.series==='talk'),mix=D.guests.filter(g=>g.series==='mix');
@@ -468,7 +472,9 @@ function playFeed(series,start){
 }
 document.addEventListener('click',e=>{
  const ep=e.target.closest('[data-ep]');if(ep){e.preventDefault();playEp(ep.dataset.ep,ep.dataset.t);return}
- const gp=e.target.closest('.grp');if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');return}
+ const fb=e.target.closest('.fold');if(fb){e.preventDefault();const g=fb.closest('.grp');g.classList.remove('is-open');g.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});return}
+ const gp=e.target.closest('.grp');if(!gp)document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));
+ if(gp&&!gp.classList.contains('is-open')&&+gp.dataset.n>1){e.preventDefault();document.querySelectorAll('.grp.is-open').forEach(x=>x.classList.remove('is-open'));gp.classList.add('is-open');return}
  const sh=e.target.closest('[data-feed]');if(sh){e.preventDefault();playFeed(sh.dataset.feed,+sh.dataset.i)}
 });
 
