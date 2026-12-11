@@ -263,7 +263,7 @@ const embed=id=>`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)
 const nm=g=>g.ko?`${esc(g.en)} <span class="ko">(${esc(g.ko)})</span>`:esc(g.en);
 // image fallback chain: maxres -> hq -> hide (type card shows through)
 window.thumbFail=img=>{const n=img.dataset.next;if(n){img.dataset.next='';img.src=n}else img.remove()};
-const im=(id,cls='')=>`<img ${cls} src="${thumb(id,'maxresdefault')}" data-next="${thumb(id,'hqdefault')}" onerror="thumbFail(this)" alt="" loading="lazy">`;
+const im=(id,cls='')=>`<img ${cls} src="${thumb(id,'maxresdefault')}" data-next="${thumb(id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy">`;
 
 let D;
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{});
@@ -273,7 +273,7 @@ function rail(series){
  const list=D.shorts.filter(s=>s.series===series);
  const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
  return list.map((s,i)=>{const g=G[s.guest]||{en:''};
-  return `<a class="sh type" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><span class="big2">${esc(g.ko||g.en)}</span><img src="${thumb(s.id,'oardefault')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="play"></span><span class="t" style="text-shadow:0 1px 10px rgba(0,0,0,.5)">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`}).join('');
+  return `<a class="sh type" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><span class="big2">${esc(g.ko||g.en)}</span><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="play"></span><span class="t" style="text-shadow:0 1px 10px rgba(0,0,0,.5)">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`}).join('');
 }
 function render(){
  const talk=D.guests.filter(g=>g.series==='talk'),mix=D.guests.filter(g=>g.series==='mix');
@@ -302,7 +302,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'
 function playEp(id,t){openOv(`<div class="wide"><div><div class="frame"><iframe src="${embed(id)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(t)}"></iframe></div><div class="meta2"><span>${esc(t)}</span><a href="${yt(id)}">YouTube에서 보기</a></div></div></div>`)}
 function playFeed(series,start){
  const list=D.shorts.filter(s=>s.series===series);const G=Object.fromEntries(D.guests.map(g=>[g.key,g]));
- openOv(`<div class="feed" id="feed" style="--c:var(--${series})">${list.map((s,i)=>`<div class="slide" data-i="${i}" data-id="${esc(s.id)}"><div class="vbox"><img src="${thumb(s.id,'oardefault')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" alt=""></div><div class="lab">${esc(s.title)}<small>${esc((G[s.guest]||{}).en||'')}</small><a href="${yt(s.id,1)}">YouTube에서 보기</a></div></div>`).join('')}</div><div class="hint" id="hint">위로 넘겨 다음 영상</div>`);
+ openOv(`<div class="feed" id="feed" style="--c:var(--${series})">${list.map((s,i)=>`<div class="slide" data-i="${i}" data-id="${esc(s.id)}"><div class="vbox"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt=""></div><div class="lab">${esc(s.title)}<small>${esc((G[s.guest]||{}).en||'')}</small><a href="${yt(s.id,1)}">YouTube에서 보기</a></div></div>`).join('')}</div><div class="hint" id="hint">위로 넘겨 다음 영상</div>`);
  const feed=$('#feed');feed.children[start].scrollIntoView({behavior:'instant'});
  setTimeout(()=>$('#hint')?.classList.add('gone'),10);
  feedObs=new IntersectionObserver(es=>{for(const e of es){const box=e.target.querySelector('.vbox');const old=box.querySelector('iframe');
