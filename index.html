@@ -310,12 +310,11 @@ nav a.s.on{background:color-mix(in srgb,var(--c) 62%,transparent);color:#000;-we
 
 /* room for lifted/tilted layers so they aren't clipped by the rail */
 .rail:has(.grp){padding-top:72px;padding-bottom:48px;margin-top:-72px;margin-bottom:-40px}
-/* glass panels on shorts cards */
-.sh .shade{background:linear-gradient(rgba(0,0,0,.18),transparent 30%,transparent 70%,rgba(0,0,0,.25))}
-.sh .gname,.sh .t{-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);background:rgba(20,20,20,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.3);border-radius:16px}
-.sh .gname{left:10px;right:58px;top:10px;padding:12px 14px}
-.sh .t{left:10px;right:10px;bottom:10px;padding:12px 14px}
-.sh .play{top:14px;right:12px}
+/* shorts cards as glass slabs: frosted frame, thumbnail set inside, light sheen */
+.grp .sh,.grp .ly{background:rgba(255,255,255,.07)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.45),0 30px 60px -12px rgba(0,0,0,.85)!important}
+.grp .sh img,.grp .sh .shade,.grp .ly img{inset:9px!important;width:calc(100% - 18px)!important;height:calc(100% - 18px)!important;border-radius:15px;position:absolute}
+.grp .sh::after,.grp .ly::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08));z-index:2}
+.grp .ly img{opacity:.75}
 </style>
 </head>
 <body>
