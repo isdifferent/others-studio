@@ -346,9 +346,8 @@ button.win:focus-visible .ring{outline:4px solid #fff;outline-offset:6px}
   <div class="circ" data-grow><img src="img/p102.jpg" alt="OTHERS 스튜디오 원형 창 앞의 DJ" loading="lazy"></div>
   <div><h3 class="wm"><b>OTHERS</b> mix</h3><p class="ko">당신의 공간을 감각적으로 만들어줄 다양한 믹스</p><p class="en1">Mixes that set the mood of your space.</p></div>
  </div>
- <div class="mood"><p class="mood-q" data-q>What’s the mood of this mix?</p><div class="mood-a" id="mood-a"></div></div>
- <div class="rail-h"><h2>Sets</h2></div>
- <div class="sets" id="mix-sets" style="padding-top:0"></div>
+ <div class="mood"><p class="mood-q" data-q>What’s the mood of this mix?</p></div>
+ <div class="sets" id="mix-sets" style="padding-top:clamp(40px,6vw,80px)"></div>
  <div class="rail-h"><h2>Shorts</h2><div class="arrows" data-for="r-mix"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
  <div class="rail" id="r-mix"></div>
  <div style="height:clamp(56px,8vw,112px)"></div>
@@ -420,7 +419,6 @@ function render(){
  $('#r-talk').innerHTML=rail('talk');$('#r-mix').innerHTML=rail('mix');
  $('#r-eps').innerHTML=talk.map(g=>`<button class="epc" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}"><span class="th16"><img src="${thumb(g.ep,'maxresdefault')}" data-next="${thumb(g.ep,'hqdefault')}" data-photo="${esc(g.photo||'')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy"><span class="play"></span></span><span class="nm">${esc(g.en)}${g.ko?` <span class="ko">${esc(g.ko)}</span>`:''}${g.date?`<small>${esc(g.date.replace(/-/g,'.'))}</small>`:''}</span></button>`).join('')+`<a class="epc next" href="https://www.instagram.com/othersxothers/"><span class="th16"><span>Next <i>→</i></span></span><span class="nm">다음 이야기<small>@othersxothers</small></span></a>`;
  $('#mix-sets').innerHTML=mix.map(g=>tv(g,'Play')).join('');
- $('#mood-a').innerHTML=mix.filter(g=>g.quote).map(g=>`<button class="ans" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}"><b><span class="mk" style="all:unset">“</span>${esc(g.quote)}<span class="mk" style="all:unset">”</span></b><span>${esc(g.en)}</span></button>`).join('');
  splitQuotes();
 }
 // x,y = final centre (% of screen), w = width (vw), d = depth 0 far .. 1 near, ar = shape
