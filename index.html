@@ -264,8 +264,6 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
  </div>
  <div class="mo"><div class="mo-title">The<br>conversations.<span class="ko">카메라 앞, 소파 위에서 나눈 이야기들</span></div><div class="mo-grid" id="mo-grid"></div></div>
  <div id="talk-quotes"></div>
- <div class="qrow-h"><h2>More words</h2></div>
- <div class="rail" id="q-more"></div>
  <div class="rail-h"><h2>Episodes</h2><div class="arrows" data-for="r-eps"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
  <div class="rail" id="r-eps"></div>
  <div style="padding:0 max(5vw,16px)"><a class="more" href="https://www.youtube.com/playlist?list=PLOoG-sWxO1Gc">유튜브에서 전체 보기 →</a></div>
@@ -355,9 +353,8 @@ function rail(series){
 function render(){
  const talk=D.guests.filter(g=>g.series==='talk'),mix=D.guests.filter(g=>g.series==='mix');
  renderMoments();
- const all=talk.filter(g=>g.quote),qs=all.slice(0,3),rest=all.slice(3);
+ const all=talk.filter(g=>g.quote),qs=all.slice(0,3);
  const mk=t=>`<span class="mk">“</span>${esc(t)}<span class="mk">”</span>`;
- $('#q-more').innerHTML=rest.map(g=>`<button class="qc" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}">${g.photo?`<img src="${esc(g.photo)}" alt="" loading="lazy">`:''}<p class="ko">${mk(g.quote)}</p><span>${g.quoteBy?esc(g.quoteBy)+' · '+esc(g.en):esc(g.en)}</span></button>`).join('');
  $('#talk-quotes').innerHTML=qs.map(g=>g.photo?
   `<div class="quote wph"><div class="bgp"><img src="${esc(g.photo)}" alt="" loading="lazy"></div><div class="in"><p class="q ko" data-q>${esc(g.quote)}</p><div class="who">${g.quoteBy?esc(g.quoteBy)+' · '+esc(g.en):nm(g)}</div></div></div>`:
   `<div class="quote"><div class="in" style="padding:0"><p class="q ko" data-q>${esc(g.quote)}</p><div class="who">${g.quoteBy?esc(g.quoteBy)+' · ':''}${nm(g)}</div></div></div>`).join('');
