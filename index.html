@@ -532,7 +532,7 @@ function getAC(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioConte
 const unlockAC=()=>{const c=getAC();if(!c)return;const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)};
 ['touchend','pointerup','click'].forEach(t=>addEventListener(t,unlockAC,{passive:true,capture:true}));
 // soft glass "tick" when pressing any button
-function clickSnd(){const c=getAC();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(2400,t);o.frequency.exponentialRampToValueAtTime(900,t+.05);f.type='highpass';f.frequency.value=500;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(f).connect(g).connect(c.destination);o.start(t);o.stop(t+.08)}
+function clickSnd(){const c=getAC();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(1300,t);o.frequency.exponentialRampToValueAtTime(700,t+.06);f.type='lowpass';f.frequency.value=3000;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(f).connect(g).connect(c.destination);o.start(t);o.stop(t+.1)}
 addEventListener('pointerdown',e=>{if(e.target.closest('button,.pbtn,.play,.links a,.more,nav a,.sh,.epc'))clickSnd()},{passive:true,capture:true});
 function deck(){
  const list=seriesShorts('mix'),n=list.length;if(!n){$('#deck').remove();return}
@@ -545,18 +545,18 @@ function deck(){
  let ac=null,gF=null,gR=null,sF=null,sR=null;
  const audio=()=>{if(ac){getAC();return}ac=getAC();if(!ac)return;
   const sr=ac.sampleRate,len=Math.floor(sr*1.2),buf=ac.createBuffer(1,len,sr),ch=buf.getChannelData(0);
-  const F=[[730,90,1],[1090,110,.5],[2440,160,.25]],form=f=>F.reduce((a,[c,w,g])=>a+g*Math.exp(-(((f-c)/w)**2)/2),0)+.02;
-  let ph=0;for(let i=0;i<len;i++){const t=i/sr,f0=150+60*Math.sin(t*2.1)+40*t;ph+=f0/sr;let v=0;for(let h=1;h<=28;h++){v+=form(h*f0)*Math.sin(2*Math.PI*h*ph)/Math.sqrt(h)}
-   const env=.35+.65*Math.abs(Math.sin(t*Math.PI*2.5));ch[i]=v*env*.5+(Math.random()*2-1)*.025}
+  const F=[[650,110,1],[1000,130,.45],[2300,180,.1]],form=f=>F.reduce((a,[c,w,g])=>a+g*Math.exp(-(((f-c)/w)**2)/2),0)+.02;
+  let ph=0;for(let i=0;i<len;i++){const t=i/sr,f0=120+35*Math.sin(t*2.1)+25*t;ph+=f0/sr;let v=0;for(let h=1;h<=28;h++){v+=form(h*f0)*Math.sin(2*Math.PI*h*ph)/Math.sqrt(h)}
+   const env=.35+.65*Math.abs(Math.sin(t*Math.PI*2.5));ch[i]=v*env*.5+(Math.random()*2-1)*.008}
   {let m=0;for(let i=0;i<len;i++)m=Math.max(m,Math.abs(ch[i]));for(let i=0;i<len;i++)ch[i]*=.95/m}
-  const comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;const out=ac.createGain();out.gain.value=1.6;comp.connect(out).connect(ac.destination);
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;const out=ac.createGain();out.gain.value=.75;comp.connect(out).connect(ac.destination);
   const rev=ac.createBuffer(1,len,sr),rc=rev.getChannelData(0);for(let i=0;i<len;i++)rc[i]=ch[len-1-i];
-  const mk=b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.playbackRate.value=.01;g.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5000;s.connect(lp).connect(g).connect(comp);s.start();return [s,g]};
+  const mk=b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.playbackRate.value=.01;g.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;lp.Q.value=.3;s.connect(lp).connect(g).connect(comp);s.start();return [s,g]};
   [sF,gF]=mk(buf);[sR,gR]=mk(rev)};
- const scratch=v=>{if(!ac)return;const t=ac.currentTime,a=Math.min(1,Math.abs(v)/1.5),rate=Math.max(.02,Math.min(3,Math.abs(v)/2.2));
+ const scratch=v=>{if(!ac)return;const t=ac.currentTime,a=Math.min(1,Math.abs(v)/1.5),rate=Math.max(.02,Math.min(2,Math.abs(v)/2.6));
   sF.playbackRate.setTargetAtTime(rate,t,.015);sR.playbackRate.setTargetAtTime(rate,t,.015);
-  gF.gain.setTargetAtTime(v>0?a:0,t,.012);gR.gain.setTargetAtTime(v<0?a:0,t,.012)};
- const tick=()=>{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(900,t);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.04)};
+  gF.gain.setTargetAtTime(v>0?a:0,t,.035);gR.gain.setTargetAtTime(v<0?a:0,t,.035)};
+ const tick=()=>{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(900,t);g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.04)};
  const show=()=>{const k=idx(R);if(k===cur)return;if(cur>=0)tick();cur=k;spk.forEach((e,i)=>e.classList.toggle('on',i===k));const s=list[k%n],g=G[s.guest]||{en:''};$('#now-t').textContent=s.title;$('#now-a').textContent=g.en||'';};
  const set=(r,snap)=>{R=r;disc.classList.toggle('snap',!!snap);disc.style.transform=`rotate(${R}deg)`;lab.style.transform=`rotate(${-R}deg)`;show()};
  const snapTo=k=>{let t=-k*step;t+=Math.round((R-t)/360)*360;set(t,true)};
