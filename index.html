@@ -40,6 +40,7 @@ nav a.s.on{background:var(--c);color:#000}
 .hero .ph img{width:100%;height:100%;object-fit:cover;transform:scale(var(--ps,1.25));filter:brightness(.55)}
 .hero h1{position:relative;margin:0;padding:0 5vw;font-weight:700;font-size:clamp(56px,13vw,200px);line-height:.92;letter-spacing:-.055em;text-align:center;transform:scale(var(--hs,1))}
 .hero h1 span{display:block}
+.hero h1 span:last-child{margin-top:.16em}
 .hero .sub{position:absolute;bottom:max(7vh,40px);left:0;right:0;text-align:center;font-size:clamp(18px,2.2vw,24px);font-weight:600;padding:0 6vw;transform:translateY(var(--sy,40px));visibility:var(--sv,hidden)}
 .hero .sub .ko{display:block;margin-top:6px}
 .cue{position:absolute;bottom:22px;left:50%;width:2px;height:36px;background:#fff;transform:translateX(-50%);animation:cue 1.8s ease-in-out infinite}
@@ -234,6 +235,42 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
 /* mix sets */
 .sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:clamp(48px,6vw,80px) max(5vw,16px) 0}
 .sets .tv{border-radius:18px}.sets .tv .cap b{font-size:clamp(22px,2.4vw,32px)}
+/* mix options (temporary, for review) */
+.opt-h{margin:clamp(72px,10vw,140px) max(5vw,16px) 0;padding-top:18px;border-top:2px solid #fff;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.opt-h span{display:block;font-family:"Noto Sans KR",Geist,sans-serif;font-weight:700;font-size:16px;letter-spacing:-.03em;margin-top:4px}
+.mxA{padding:clamp(48px,7vw,96px) max(5vw,16px) 0}
+.mxA-line{margin:0;font-size:clamp(34px,6vw,92px);line-height:1.12;letter-spacing:-.05em;max-width:14em}
+.mxA-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(48px,7vw,96px)}
+.orb{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center}
+.orb .c{display:block;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;transform:scale(var(--fs,.8));box-shadow:0 0 0 6px var(--c)}
+.orb .c img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.orb:hover .c img{transform:scale(1.06)}
+.orb b{margin-top:22px;font-size:clamp(26px,3vw,44px);letter-spacing:-.045em;line-height:1}
+.orb small{margin-top:10px;font-weight:700;font-size:16px;color:var(--c)}
+.orb:focus-visible .c{outline:3px solid #fff;outline-offset:8px}
+.mxB{margin-top:clamp(48px,7vw,96px)}
+.pnl{all:unset;box-sizing:border-box;cursor:pointer;position:sticky;top:0;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100vh;height:100svh;overflow:hidden;padding:clamp(88px,12vh,140px) max(5vw,16px) clamp(32px,6vh,64px);background:#b99a64;color:#111}
+.pnl img{position:absolute;right:max(5vw,16px);top:50%;width:min(62vh,52vw);aspect-ratio:1;border-radius:50%;object-fit:cover;transform:translateY(-50%);box-shadow:0 0 0 10px #d9c49a,0 0 80px 30px rgba(255,236,200,.55)}
+@media(max-width:700px){.pnl img{right:50%;top:46%;width:86vw;transform:translate(50%,-50%)}}
+.pnl .ln{position:relative;z-index:1;font-size:clamp(44px,8vw,140px);line-height:.98;letter-spacing:-.06em;max-width:9em}
+.pnl .bt{position:relative;display:flex;justify-content:space-between;align-items:end;gap:16px}
+.pnl .bt b{font-size:clamp(34px,5vw,80px);line-height:.95;letter-spacing:-.05em}
+.pnl .bt b small{display:block;font-size:16px;letter-spacing:0;margin-top:10px}
+.pnl .bt{z-index:1}.pnl .pbtn{background:#111;color:#fff}.pnl .pbtn::before{border-left-color:#fff}
+.mxC{padding:clamp(48px,7vw,96px) max(5vw,16px) 0}
+.mxC-line{margin:0 0 clamp(40px,6vw,80px);font-size:clamp(30px,4.4vw,64px);line-height:1.12;letter-spacing:-.05em;color:var(--c)}
+.row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;padding:clamp(14px,2vw,24px) 0;border-top:2px solid var(--c)}
+.row:last-child{border-bottom:2px solid var(--c)}
+.row b{font-size:clamp(56px,12vw,200px);line-height:.88;letter-spacing:-.065em;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.row:hover b{transform:translateX(24px)}
+.row .mini{flex:none;width:clamp(64px,10vw,120px);aspect-ratio:1;border-radius:50%;overflow:hidden}
+.row .mini img{width:100%;height:100%;object-fit:cover}
+.row .pl{flex:none;font-weight:700;font-size:16px;color:var(--c)}
+@media(hover:hover) and (min-width:701px){.row .mini{display:none}}
+.mxC-orb{position:fixed;left:0;top:0;z-index:15;width:clamp(220px,24vw,360px);aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:none;visibility:hidden;transform:translate(var(--ox,0),var(--oy,0)) scale(var(--os,.6));transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+.mxC-orb.on{visibility:visible;--os:1}
+.mxC-orb img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.mxA-row{grid-template-columns:minmax(0,1fr)}.orb .c{width:78%}.row .pl{display:none}}
 /* overlay player */
 .ov{position:fixed;inset:0;z-index:50;background:#000;display:none}
 .ov.open{display:block}
@@ -302,12 +339,13 @@ footer h2 .ko{display:block;font-size:.3em;letter-spacing:-.04em;margin-top:24px
    <p class="ko">당신의 공간을 감각적으로 만들어줄 다양한 믹스<span class="en">Mixes that set the mood of your space.</span></p>
   </div>
  </div>
- <div class="feat">
-  <div class="circ" data-grow><img src="img/p102.jpg" alt="OTHERS 스튜디오 원형 창 앞의 DJ" loading="lazy"></div>
-  <div><h3>OTHERS mix</h3><p>IS DIFFERENT STUDIO 3F</p></div>
- </div>
- <div class="rail-h"><h2>Sets</h2></div>
- <div class="sets" id="mix-sets" style="padding-top:0"></div>
+ <div class="opt-h">시안 A<span>한 줄 소개가 올라오고, 원형 창 세 개</span></div>
+ <div class="mxA"><p class="mxA-line ko" data-q>당신의 공간을 감각적으로 만들어줄 다양한 믹스</p><div class="mxA-row" id="mxA"></div></div>
+ <div class="opt-h">시안 B<span>한 줄 소개가 세 셋에 나눠 이어지는 전체 화면</span></div>
+ <div class="mxB" id="mxB"></div>
+ <div class="opt-h">시안 C<span>한 줄 소개 아래 아티스트 이름을 크게, 올리면 원형 창</span></div>
+ <div class="mxC"><p class="mxC-line ko">당신의 공간을<br>감각적으로 만들어줄<br>다양한 믹스</p><div id="mxC"></div></div>
+ <div class="mxC-orb" id="mxC-orb" aria-hidden="true"><img alt=""></div>
  <div class="rail-h"><h2>Shorts</h2><div class="arrows" data-for="r-mix"><button aria-label="이전">←</button><button aria-label="다음">→</button></div></div>
  <div class="rail" id="r-mix"></div>
  <div style="height:clamp(56px,8vw,112px)"></div>
@@ -366,7 +404,7 @@ function rail(series){
  const groups=[];list.forEach((s,i)=>{const last=groups[groups.length-1];if(last&&last.k===s.guest)last.items.push([s,i]);else groups.push({k:s.guest,items:[[s,i]]})});
  return groups.map(gr=>{const g=G[gr.k]||{en:''};
   const n=gr.items.length,ly=k=>gr.items[k]?`<span class="ly ly${k}"><img src="${thumb(gr.items[k][0].id,'oar2')}" onerror="this.remove()" alt="" loading="lazy"></span>`:'';
-  return `<div class="grp" data-n="${n}">${ly(2)}${ly(1)}${gr.items.map(([s,i],j)=>`<a class="sh type" style="--k:${j}" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="shade"></span>${j===0?`<span class="gname">${esc(g.ko||g.en)}<small>${n} shorts</small></span>`:''}<span class="play"></span><span class="t">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`).join('')}<span class="cnt">${n}편</span></div>`}).join('');
+  return `<div class="grp" data-n="${n}">${ly(2)}${ly(1)}${gr.items.map(([s,i],j)=>`<a class="sh type" style="--k:${j}" href="${yt(s.id,1)}" data-feed="${series}" data-i="${i}"><img src="${thumb(s.id,'oar2')}" data-next="${thumb(s.id,'hqdefault')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy" style="filter:none"><span class="shade"></span>${j===0?`<span class="gname">${esc(g.ko||g.en)}<small>${n} shorts</small></span>`:''}<span class="play"></span><span class="t">${esc(s.title)}<small>${esc(g.en)}</small></span></a>`).join('')}</div>`}).join('');
 }
 function render(){
  const talk=D.guests.filter(g=>g.series==='talk'),mix=D.guests.filter(g=>g.series==='mix');
@@ -378,7 +416,14 @@ function render(){
   `<div class="quote"><div class="in" style="padding:0"><p class="q ko" data-q>${esc(g.quote)}</p><div class="who">${g.quoteBy?esc(g.quoteBy)+' · ':''}${nm(g)}</div></div></div>`).join('');
  $('#r-talk').innerHTML=rail('talk');$('#r-mix').innerHTML=rail('mix');
  $('#r-eps').innerHTML=talk.map(g=>`<button class="epc" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}"><span class="th16"><img src="${thumb(g.ep,'maxresdefault')}" data-next="${thumb(g.ep,'hqdefault')}" data-photo="${esc(g.photo||'')}" onerror="thumbFail(this)" onload="this.naturalWidth<=120&&thumbFail(this)" alt="" loading="lazy"><span class="play"></span></span><span class="nm">${esc(g.en)}${g.ko?` <span class="ko">${esc(g.ko)}</span>`:''}${g.date?`<small>${esc(g.date.replace(/-/g,'.'))}</small>`:''}</span></button>`).join('')+`<a class="epc next" href="https://www.instagram.com/othersxothers/"><span class="th16"><span>Next <i>→</i></span></span><span class="nm">다음 이야기<small>@othersxothers</small></span></a>`;
- $('#mix-sets').innerHTML=mix.map(g=>tv(g,'Play')).join('');
+ $('#mxA').innerHTML=mix.map(g=>`<button class="orb" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}"><span class="c" data-grow><img src="${esc(g.orb)}" alt="" loading="lazy"></span><b>${esc(g.en)}</b><small>Play set →</small></button>`).join('');
+ const CH=['당신의 공간을','감각적으로 만들어줄','다양한 믹스'];
+ $('#mxB').innerHTML=mix.map((g,i)=>`<button class="pnl" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}"><img src="${esc(g.orb)}" alt="" loading="lazy"><span class="ln ko">${CH[i%3]}</span><span class="bt"><b>${esc(g.en)}<small>OTHERS mix</small></b><span class="pbtn">Play</span></span></button>`).join('');
+ $('#mxC').innerHTML=mix.map(g=>`<button class="row" data-ep="${esc(g.ep)}" data-t="${esc(g.en)}" data-orb="${esc(g.orb)}"><b>${esc(g.en)}</b><span class="mini"><img src="${esc(g.orb)}" alt="" loading="lazy"></span><span class="pl">Play →</span></button>`).join('');
+ grows.push(...document.querySelectorAll('#mxA [data-grow]'));
+ const orb=$('#mxC-orb'),oi=orb.querySelector('img');
+ for(const r of document.querySelectorAll('#mxC .row')){r.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;oi.src=r.dataset.orb;orb.classList.add('on')});r.addEventListener('pointerleave',()=>orb.classList.remove('on'))}
+ addEventListener('pointermove',e=>{if(!orb.classList.contains('on'))return;orb.style.setProperty('--ox',(e.clientX-orb.offsetWidth/2)+'px');orb.style.setProperty('--oy',(e.clientY-orb.offsetHeight/2)+'px')},{passive:true});
  splitQuotes();
 }
 // x,y = final centre (% of screen), w = width (vw), d = depth 0 far .. 1 near, ar = shape

@@ -131,7 +131,8 @@
     "RODRI",
     "Rodri"
    ],
-   "photo": "img/p102.jpg"
+   "photo": "img/mix/rodri.jpg",
+   "orb": "img/mix/rodri_o.jpg"
   },
   {
    "key": "fuzz",
@@ -141,7 +142,9 @@
    "teaser": "qwjIEGtaLeQ",
    "match": [
     "FUZZ"
-   ]
+   ],
+   "photo": "img/mix/fuzz.jpg",
+   "orb": "img/mix/fuzz_o.jpg"
   },
   {
    "key": "brysonhill",
@@ -152,7 +155,9 @@
    "match": [
     "Bryson Hill",
     "BRYSON HILL"
-   ]
+   ],
+   "photo": "img/mix/brysonhill.jpg",
+   "orb": "img/mix/brysonhill_o.jpg"
   }
  ],
  "shorts": [
