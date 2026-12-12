@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "guests": [
   {
    "key": "bewhy",
@@ -168,6 +168,18 @@
   }
  ],
  "shorts": [
+  {
+   "id": "CTgh1XTW8bA",
+   "title": "악마 뿔 아닙니다",
+   "guest": "bewhy",
+   "series": "talk"
+  },
+  {
+   "id": "oD_enrOwOpc",
+   "title": "세상 모든 건 다 종교다",
+   "guest": "bewhy",
+   "series": "talk"
+  },
   {
    "id": "Ihd9JycXIVc",
    "title": "절대 되고 싶지 않은 모습",
